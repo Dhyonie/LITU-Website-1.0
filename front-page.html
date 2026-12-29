@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LITU | You land. We take care of the rest.</title>
+<title>LITU | Relax and leave it to us.</title>
 <meta name="description" content="LITU looks after your vacation on Aruba: your airport pickup, your groceries and ready-made travel kits.">
 <!-- preview of the new front page: remove this line when it goes live -->
 <meta name="robots" content="noindex">
@@ -80,7 +80,7 @@ dialog nav a{position:relative;padding:.06em 0}dialog nav a::before{inset:-.3em 
  <picture class="photo"><source media="(max-aspect-ratio:1/1)" srcset="assets/home/welcome_p.webp" width="1080" height="1920"><img id="wall" src="assets/home/welcome_w.webp" width="1920" height="1080" fetchpriority="high" alt="Travel products, a beach bag, a sun hat and a beach ball on a stone ledge against a sunny gold wall"></picture>
  <div class="text">
   <p class="hi soft" lang="pap">Bon bini na LITU!</p>
-  <h1 data-es="&lt;span>Tú aterrizas.&lt;/span> &lt;span>Nosotros&lt;/span> &lt;span>hacemos el resto.&lt;/span>"><span>You land.</span> <span>We take care</span> <span>of the rest.</span></h1>
+  <h1 data-es="&lt;span>Relájate.&lt;/span> &lt;span>Estás en&lt;/span> &lt;span>nuestras manos.&lt;/span>"><span>Relax and</span> <span>leave it</span> <span>to us.</span></h1>
   <p class="d soft" data-es="LITU se ocupa de tus vacaciones en Aruba: tu traslado desde el aeropuerto, tu compra y kits de viaje listos.">LITU looks after your vacation on Aruba: your airport pickup, your groceries and ready-made travel kits.</p>
  </div>
  <a class="go" href="leave-it-to-us.html" data-es="Ver Qué Hacemos">See What We Do</a>
@@ -150,7 +150,7 @@ addEventListener('resize',light);document.addEventListener('animationend',light)
 // EN / ES: every text keeps both versions; the choice is shared with the "What We Do" page
 const texts=$('[data-es]').map(e=>[e,e.innerHTML,e.dataset.es]),names=$('[data-es-label]').map(e=>[e,e.getAttribute('aria-label'),e.dataset.esLabel]),langs=$('.lang button');
 function speak(l){const es=l==='es';root.lang=es?'es':'en';texts.forEach(([e,a,b])=>{e.innerHTML=es?b:a});names.forEach(([e,a,b])=>e.setAttribute('aria-label',es?b:a));
- langs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===root.lang));document.title=es?'LITU | Tú aterrizas. Nosotros hacemos el resto.':'LITU | You land. We take care of the rest.';light()}
+ langs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===root.lang));document.title=es?'LITU | Relájate. Estás en nuestras manos.':'LITU | Relax and leave it to us.';light()}
 langs.forEach(b=>b.addEventListener('click',()=>{speak(b.dataset.lang);try{localStorage.setItem('litu-lang',root.lang)}catch(e){}}));
 {let l=location.hash==='#es'?'es':location.hash==='#en'?'en':'';if(!l)try{l=localStorage.getItem('litu-lang')}catch(e){}if(l==='es')speak('es')}
 light();

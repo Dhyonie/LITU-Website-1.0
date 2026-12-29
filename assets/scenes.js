@@ -4,7 +4,7 @@ const root=document.documentElement,$=(s,e=document)=>[...e.querySelectorAll(s)]
 const upright=matchMedia('(max-aspect-ratio:1/1)'),STEP=700,NEAR=6,GAP=420;
 let shown=0,last=0,q=0,lastY=0,down=false,idle=0,timer=0,dir=1;
 const zone=()=>L[0].offsetHeight,pos=()=>-track.getBoundingClientRect().top;
-function show(n){shown=n;last=performance.now();L.forEach((l,i)=>{l.classList.toggle('on',i<=n);l.classList.toggle('show',i===n||i===n-1);l.inert=i!==n;if(i!==n)$('details[open]',l).forEach(d=>{d.open=false})});root.dataset.scene=n+1;moving()}
+function show(n){shown=n;last=performance.now();L.forEach((l,i)=>{if(i!==n&&i!==n-1)l.classList.remove('still');l.classList.toggle('on',i<=n);l.classList.toggle('show',i===n||i===n-1);l.inert=i!==n;if(i!==n)$('details[open]',l).forEach(d=>{d.open=false})});root.dataset.scene=n+1;moving()}
 function want(y,d){const z=zone();return Math.max(0,Math.min(N-1,d>0?Math.ceil((y-NEAR)/z):Math.floor((y+NEAR)/z)))}
 function tick(){q=0;const y=pos();if(Math.abs(y-lastY)>.5){dir=y>lastY?1:-1;lastY=y}
  const w=want(y,dir);if(w===shown)return;const wait=STEP-(performance.now()-last);
@@ -17,7 +17,10 @@ addEventListener('scroll',()=>{ask();rest()},{passive:true});
 addEventListener('touchstart',()=>{down=true},{passive:true});for(const e of['touchend','touchcancel'])addEventListener(e,ev=>{down=ev.touches.length>0;rest()},{passive:true});
 function jump(n){show(n);lastY=n*zone();scrollBy({top:lastY-pos(),behavior:'instant'})}
 let next=0;function go(d){const n=shown+d;if(n<0||n>=N)return;const wait=GAP-(performance.now()-last);clearTimeout(next);if(wait>0){next=setTimeout(()=>go(d),wait);return}jump(n)}
-window.toScene=id=>jump(Math.max(0,L.findIndex(l=>l.id===(id==='bundles'?'weather':id))));
+// chosen from the menu: the scene is simply there (the menu fades it in), without the wipe and the sliding box of the scroll
+function place(n){jump(n);L[n].classList.add('still')}
+window.toScene=id=>place(Math.max(0,L.findIndex(l=>l.id===(id==='bundles'?'weather':id))));
+addEventListener('pagereveal',e=>{if(e.viewTransition)L[shown].classList.add('still')});
 // finger: one swipe is one scene; an opened price card that is taller than its space scrolls by itself
 let sw=null;const zoomed=()=>window.visualViewport&&visualViewport.scale>1.05,own=t=>{const c=t.closest&&t.closest('.card');return c&&c.scrollHeight>c.clientHeight+2};
 document.addEventListener('touchstart',e=>{const t=e.touches[0];sw=e.touches.length===1&&!zoomed()&&track.contains(e.target)&&!own(e.target)?{x:t.clientX,y:t.clientY,done:false}:null},{passive:true});
@@ -43,7 +46,7 @@ const texts=$('[data-es]').map(e=>[e,e.innerHTML,e.dataset.es]),names=$('[data-e
 function speak(l){const es=l==='es';root.lang=es?'es':'en';texts.forEach(([e,a,b])=>{e.innerHTML=es?b:a});names.forEach(([e,a,b])=>e.setAttribute('aria-label',es?b:a));langs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===root.lang));kits();document.title=title[+es];light()}
 langs.forEach(b=>b.addEventListener('click',()=>{speak(b.dataset.lang);try{localStorage.setItem('litu-lang',root.lang)}catch(e){}}));
 let l=location.hash==='#es'?'es':location.hash==='#en'?'en':'';if(!l)try{l=localStorage.getItem('litu-lang')}catch(e){}if(l==='es')speak('es');else kits();
-const at=()=>{const h=location.hash.slice(1),i=h==='bundles'?1:L.findIndex(x=>x.id===h);if(h&&i>0)jump(i);return i>0};
+const at=()=>{const h=location.hash.slice(1),i=h==='bundles'?1:L.findIndex(x=>x.id===h);if(h&&i>0){root.classList.add('cut');place(i);setTimeout(()=>root.classList.remove('cut'),60)}return i>0};
 if(!at())show(want(pos(),1));last=0;addEventListener('hashchange',at);
 requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('in')));
 const warm=()=>$('.stage img').forEach(m=>{m.loading='eager';m.decode&&m.decode().catch(()=>{})});if(document.readyState==='complete')warm();else addEventListener('load',warm);upright.addEventListener('change',warm);

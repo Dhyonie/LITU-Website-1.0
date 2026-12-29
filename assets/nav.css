@@ -6,12 +6,11 @@
 .nbar .fade{transition:opacity .35s ease,transform .35s ease,visibility 0s}
 .nbar.away .fade:not(:focus-within){opacity:0;transform:translateY(-14px);visibility:hidden;transition:opacity .35s ease,transform .35s ease,visibility 0s .35s}
 .nbar::before{content:"";position:fixed;inset:0 0 auto;height:calc(var(--top) + var(--row) + 70px);background:linear-gradient(rgba(48,28,6,.42),rgba(48,28,6,.2) 55%,transparent);opacity:0;transition:opacity .35s}
-.nbar.over:not(.away):not(.seen)::before{opacity:1}   /* over the page's own content the words need a little shade; at the top they don't */
-.nbar .nlogo,.nscene .nlogo{position:absolute;left:var(--edge);top:max(20px,3.4svh)}.nlogo img{display:block;width:clamp(48px,4.6vw,68px);height:auto}
+.nbar.over:not(.away)::before{opacity:1}   /* over the page's own content the words need a little shade; at the top they don't */
+.nbar .nlogo{position:absolute;left:var(--edge);top:max(20px,3.4svh)}.nlogo img{display:block;width:clamp(48px,4.6vw,68px);height:auto}
 .nbar nav{position:absolute;right:calc(var(--edge) + 98px + clamp(30px,3.6vw,64px));top:var(--top);height:var(--row);display:flex;align-items:center;gap:clamp(28px,3.4vw,60px);white-space:nowrap}
 .haslang .nbar nav{right:calc(var(--edge) + 98px + clamp(30px,3.6vw,64px))}
-.nbar nav a{padding:12px 0;transition:opacity .4s}
-.nbar.seen nav a:not(.lit){opacity:.72}
+.nbar nav a{padding:12px 0}
 .util{position:absolute;right:var(--edge);top:var(--top);height:var(--row);display:flex;align-items:center;gap:20px}
 .util .open{display:none;min-height:44px}
 .haslang .util{right:calc(var(--edge) + 112px)}
@@ -20,23 +19,18 @@ html:not(.haslang) .nav-lang{display:flex;gap:2px;padding:3px;border-radius:99px
 html:not(.haslang) .nav-lang button{min-width:44px;height:40px;border-radius:99px;text-align:center;font-weight:800;font-size:16px}
 html:not(.haslang) .nav-lang button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 /* past the first picture the switch sits on its cream pill, so it reads over anything */
-html:not(.haslang) .nbar.over:not(.seen) .nav-lang{background:#FFF9EE;color:#2A2118;text-shadow:none;box-shadow:0 3px 9px rgba(60,40,10,.3)}
-html:not(.haslang) .nbar.over:not(.seen) .nav-lang button[aria-pressed=true]{background:#0B6868;color:#FFF9EE;text-decoration:none}
+html:not(.haslang) .nbar.over .nav-lang{background:#FFF9EE;color:#2A2118;text-shadow:none;box-shadow:0 3px 9px rgba(60,40,10,.3)}
+html:not(.haslang) .nbar.over .nav-lang button[aria-pressed=true]{background:#0B6868;color:#FFF9EE;text-decoration:none}
 .nbar :focus-visible,.nmenu :focus-visible{outline:3px solid #FFF9EE;outline-offset:4px;border-radius:8px}
 
-/* the scene of the page you point at: picture and page name arrive together, in one slow movement */
-.nscene{--edge:4.4vw;position:fixed;z-index:25;inset:0;overflow:hidden;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s}
-.nscene.on{opacity:1;visibility:visible;transition:opacity .7s ease}
-.npic{position:absolute;inset:0;opacity:0;transition:opacity .7s ease}.npic.on{opacity:1}
-.npic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform:scale(1.07);transform-origin:50% 100%;transition:transform 1.8s cubic-bezier(.16,1,.3,1)}.npic.on img{transform:none}
-.npic b{position:absolute;left:4.4vw;top:max(118px,20svh);font:900 min(10vw,18svh)/.92 Archivo,system-ui,sans-serif;font-stretch:80%;letter-spacing:-.03em;color:#FFF9EE;opacity:0;transform:translateY(26px);transition:opacity .6s ease .1s,transform .9s cubic-bezier(.16,1,.3,1) .1s}
-.npic.on b{opacity:1;transform:none}.npic[data-n=do] b{color:#0B6868}
+/* choosing a page fades it in, the same for every menu link */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.55s;animation-timing-function:ease}}
+.cut .layer,.cut .stage{transition:none!important}.layer.still,.layer.still *{animation:none!important}
 
 /* phone menu: the whole screen */
 .nmenu{border:0;padding:0;background:#FCC12C;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;color:#fff;font-family:Archivo,system-ui,sans-serif;--edge:22px}
 .nmenu:modal{overscroll-behavior:contain}
 .nmenu .base{position:absolute;inset:0;background:url(leave-it-to-us/p_gold.webp) 12% 0/auto 235%}
-.nmenu .nscene{position:absolute;z-index:0;transition-duration:.45s}.nmenu .npic{transition-duration:.45s}.nmenu .npic b{display:none}
 .nmenu>.nlogo{position:absolute;z-index:2;left:22px;top:max(20px,3.4svh)}
 .nmenu .util{z-index:2;right:22px;top:max(24px,4svh);height:44px;font-weight:700;font-size:17px}
 .nmenu .util .open{display:block}
@@ -44,7 +38,7 @@ html:not(.haslang) .nbar.over:not(.seen) .nav-lang button[aria-pressed=true]{bac
 .nmenu nav{position:absolute;z-index:1;left:24px;right:24px;top:max(92px,12svh);display:grid;justify-items:start;gap:clamp(2px,.9svh,12px);font-weight:900;font-stretch:80%;letter-spacing:-.02em;font-size:min(14.6vw,7.5svh);line-height:1.1}
 .nmenu nav a{padding:.06em 0}
 @media (prefers-reduced-motion:no-preference){.nmenu[open]{animation:nin .3s ease-out}@keyframes nin{from{opacity:0}}}
-@media (prefers-reduced-motion:reduce){.nbar *,.nscene,.nscene *{transition:none!important}.npic img,.npic b{transform:none}}
+@media (prefers-reduced-motion:reduce){.nbar *{transition:none!important}}
 @media (max-aspect-ratio:1/1),(max-height:480px),(max-width:860px){
  .nbar{--edge:22px;--row:44px}.nbar nav{display:none}.util .open{display:block}.util{gap:14px}
  .haslang .nbar .util{right:calc(18px + 112px)}}

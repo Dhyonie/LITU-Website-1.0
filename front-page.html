@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LITU | You land. We take care of the rest.</title>
+<meta name="description" content="LITU looks after your vacation on Aruba: your airport pickup, your groceries and ready-made travel kits.">
+<!-- preview of the new front page: remove this line when it goes live -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FCC12C">
+<link rel="icon" href="assets/litu-logo.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@700&display=swap">
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/leave-it-to-us.html"},"eagerness":"moderate"}]}</script>
+<style>
+*{box-sizing:border-box;margin:0}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{font-family:Archivo,system-ui,sans-serif;background:#FCC12C;color:#2A2118}
+a{color:inherit;text-decoration:none}button{all:unset;cursor:pointer}
+:is(a,button):focus-visible{outline:3px solid #FFF9EE;outline-offset:6px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* white text that reads on every wall: a soft shadow that follows the letters */
+.soft{--s:74,38,0;color:#fff;text-shadow:0 0 .07em rgba(var(--s),.75),0 .03em .2em rgba(var(--s),.7),0 0 .45em rgba(var(--s),.6),0 0 .8em rgba(var(--s),.4)}
+
+.welcome{position:relative;height:100svh;min-height:560px;overflow:hidden;isolation:isolate}
+.photo,.photo img{position:absolute;inset:0;width:100%;height:100%}
+.photo img{object-fit:cover;object-position:50% 100%}
+.logo{position:absolute;z-index:3;left:4.4vw;top:max(20px,3.4svh)}.logo img{display:block;width:clamp(48px,4.6vw,68px);height:auto}
+
+/* menu: only words */
+.bar{position:absolute;z-index:3;right:4.4vw;top:max(20px,3.4svh);height:clamp(44px,4.2vw,62px);display:flex;align-items:center;gap:clamp(22px,2.7vw,42px);font-weight:700;font-size:clamp(16px,1.25vw,20px)}
+.bar nav{display:flex;gap:inherit}
+.bar a,.bar button{position:relative;padding:10px 0}
+.lang{display:flex;gap:18px}.lang button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.open{display:none}
+/* the light behind a word you point at */
+nav a{isolation:isolate;--g:255 246 220}nav a[data-scene=beach]{--g:252 193 44}   /* gold light on the pale sand, where cream would vanish */
+nav a::before{content:"";position:absolute;z-index:-1;inset:-.5em -1.3em;border-radius:50%;background:radial-gradient(closest-side,rgb(var(--g)),rgb(var(--g)/.62) 50%,transparent);opacity:0;transform:scale(.8);transition:opacity .35s,transform .35s}
+nav a.lit::before{opacity:1;transform:none}
+
+/* scenes: one per page, waiting behind the menu */
+.scenes{position:absolute;inset:0;z-index:2;pointer-events:none}
+.scenes .photo{opacity:0;transition:opacity .45s ease,visibility 0s .45s;visibility:hidden}
+.scenes .photo.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+.scenes .photo img{transform:scale(1.04);transition:transform 1.6s cubic-bezier(.16,1,.3,1)}.scenes .photo.on img{transform:none}
+
+/* welcome text */
+.text{position:absolute;z-index:1;left:4.4vw;top:max(118px,17svh);--h:min(7.4vw,13svh)}
+.hi{font:700 calc(var(--h)*.4)/1 Caveat,cursive;width:max-content;margin-bottom:.12em}
+h1{font-weight:900;font-stretch:80%;font-size:var(--h);letter-spacing:-.03em;line-height:.92;color:#0B6868;padding-bottom:.1em}
+h1 span{display:block}
+.d{font-weight:600;font-size:clamp(17px,min(1.55vw,2.9svh),25px);line-height:1.4;max-width:30em;margin-top:.7em;text-wrap:balance}
+.ok{-webkit-background-clip:text;background-clip:text;color:transparent;background-repeat:no-repeat}
+.hi.ok{padding:.3em .35em;margin:-.3em -.35em calc(.12em - .3em);text-shadow:none;filter:drop-shadow(0 .02em .04em rgba(74,38,0,.7)) drop-shadow(0 0 .16em rgba(74,38,0,.4))}
+.go{position:absolute;z-index:1;left:4.4vw;bottom:max(28px,5.5svh);background:#FCC12C;color:#2A2118;font-weight:800;font-size:clamp(17px,1.35vw,21px);padding:.95em 1.8em;border-radius:99px;box-shadow:0 6px 18px rgba(60,40,10,.3);transition:background .2s}
+.go:hover{background:#FFD35F}.go:focus-visible{outline-color:#0B4F50;border-radius:99px}
+[lang=es] .text{--h:min(6vw,10.6svh)}
+
+/* phone menu: the whole screen */
+dialog{border:0;padding:0;background:#FCC12C;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;color:#fff}
+dialog:modal{overscroll-behavior:contain}
+dialog .scenes{z-index:0}dialog .base{position:absolute;inset:0}
+dialog nav{position:absolute;z-index:1;left:24px;right:24px;top:max(92px,12svh);display:grid;justify-items:start;gap:clamp(2px,.9svh,12px);font-weight:900;font-stretch:80%;letter-spacing:-.02em;font-size:min(14.6vw,7.5svh);line-height:1.1}
+dialog nav a{position:relative;padding:.06em 0}dialog nav a::before{inset:-.3em -.75em}
+@media (prefers-reduced-motion:no-preference){dialog[open]{animation:in .3s ease-out}@keyframes in{from{opacity:0}}
+ .text>*{animation:up .7s cubic-bezier(.16,1,.3,1) both}.text .d{animation-delay:.12s}@keyframes up{from{opacity:0;transform:translateY(18px)}}}
+@media (prefers-reduced-motion:reduce){.scenes .photo,.scenes .photo img,nav a::before{transition:none!important}}
+
+/* phones and anything upright */
+@media (max-aspect-ratio:1/1){
+ .logo{left:22px}.bar{right:22px;gap:20px}.bar nav{display:none}.open{display:block}
+ .text{left:22px;right:18px;top:max(84px,13svh);--h:min(15.8vw,8.7svh)}[lang=es] .text{--h:min(11.9vw,7svh)}
+ .hi{font-size:clamp(25px,3.9svh,46px)}
+ .d{font-size:clamp(15px,min(4.1vw,2.25svh),26px);margin-top:.45em}
+ .go{left:50%;transform:translateX(-50%);white-space:nowrap;bottom:max(20px,3.4svh)}}
+@media (max-aspect-ratio:1/1) and (min-width:600px){.text{top:11svh;--h:min(12.4vw,7.6svh)}[lang=es] .text{--h:min(10.6vw,6.6svh)}.d{max-width:52vw}}
+/* phone held sideways */
+@media (max-height:480px) and (min-aspect-ratio:1/1){.welcome{min-height:320px}.text{top:74px;--h:12.5svh}[lang=es] .text{--h:11svh}.d{font-size:14px;margin-top:.3em}.go{bottom:12px;font-size:14px}}
+</style>
+<noscript><style>.open{display:none!important}.bar{flex-wrap:wrap}.bar nav{display:flex!important;font-size:14px;gap:12px}</style></noscript>
+</head><body>
+<header class="welcome" id="home">
+ <picture class="photo"><source media="(max-aspect-ratio:1/1)" srcset="assets/home/welcome_p.webp" width="1080" height="1920"><img id="wall" src="assets/home/welcome_w.webp" width="1920" height="1080" fetchpriority="high" alt="Travel products, a beach bag, a sun hat and a beach ball on a stone ledge against a sunny gold wall"></picture>
+ <div class="text">
+  <p class="hi soft" lang="pap">Bon bini na LITU!</p>
+  <h1 data-es="&lt;span>Tú aterrizas.&lt;/span> &lt;span>Nosotros&lt;/span> &lt;span>hacemos el resto.&lt;/span>"><span>You land.</span> <span>We take care</span> <span>of the rest.</span></h1>
+  <p class="d soft" data-es="LITU se ocupa de tus vacaciones en Aruba: tu traslado desde el aeropuerto, tu compra y kits de viaje listos.">LITU looks after your vacation on Aruba: your airport pickup, your groceries and ready-made travel kits.</p>
+ </div>
+ <a class="go" href="leave-it-to-us.html" data-es="Ver Qué Hacemos">See What We Do</a>
+ <div class="scenes" aria-hidden="true"></div>
+ <a class="logo" href="#home" aria-label="LITU, home" data-es-label="LITU, inicio"><img src="assets/litu-logo.png" alt="" width="266" height="242"></a>
+ <div class="bar soft">
+  <nav aria-label="Main" data-es-label="Principal">
+   <a href="#home" data-scene="welcome" aria-current="page" data-es="Inicio">Home</a>
+   <a href="leave-it-to-us.html" data-scene="do" data-es="Qué Hacemos">What We Do</a>
+   <a href="index.html#bundles" data-scene="kits" data-es="Nuestros Kits">Our Bundles</a>
+   <a href="index.html#contact" data-scene="beach" data-es="Contacto">Contact</a>
+  </nav>
+  <button type="button" class="open" aria-haspopup="dialog" data-es="Menú">Menu</button>
+  <div class="lang" role="group" aria-label="Language" data-es-label="Idioma"><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button></div>
+ </div>
+</header>
+
+<dialog id="menu" aria-label="Menu" data-es-label="Menú">
+ <div class="base"></div><div class="scenes" aria-hidden="true"></div>
+ <span class="logo"><img src="assets/litu-logo.png" alt="" width="266" height="242"></span>
+ <div class="bar soft"><button type="button" class="open close" data-es="Cerrar">Close</button><div class="lang" role="group" aria-label="Language" data-es-label="Idioma"><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button><button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button></div></div>
+ <nav class="soft" aria-label="Main" data-es-label="Principal"></nav>
+</dialog>
+
+<script>
+const root=document.documentElement,$=(s,e=document)=>[...e.querySelectorAll(s)],menu=document.getElementById('menu'),hero=document.getElementById('home');
+$('nav',menu)[0].innerHTML=$('nav',hero)[0].innerHTML;
+
+// one scene per page: the picture that page opens with
+const SCENE={welcome:['assets/home/welcome_w.webp','assets/home/welcome_p.webp'],do:['assets/leave-it-to-us/s1w.webp','assets/leave-it-to-us/s1p.webp'],kits:['assets/home/kits_w.webp','assets/home/kits_p.webp'],beach:['assets/home/beach_w.webp','assets/home/beach_p.webp']};
+const pic=n=>{const p=document.createElement('picture');p.className='photo';p.dataset.n=n;p.innerHTML=`<source media="(max-aspect-ratio:1/1)" srcset="${SCENE[n][1]}"><img src="${SCENE[n][0]}" alt="" fetchpriority="low">`;return p};
+const fill=box=>{if(!box.children.length)Object.keys(SCENE).forEach(n=>box.append(pic(n)))};
+const sets=[hero,menu].map(e=>({box:$('.scenes',e)[0],links:$('nav a',e)}));
+$('.base',menu)[0].style.cssText='background:url(assets/leave-it-to-us/p_gold.webp) 12% 0/auto 235%';
+let off=0;
+function show(set,link){clearTimeout(off);fill(set.box);set.links.forEach(a=>a.classList.toggle('lit',a===link));
+ [...set.box.children].forEach(p=>p.classList.toggle('on',!!link&&p.dataset.n===link.dataset.scene))}
+const HOLD=650;let going=0;
+for(const set of sets){for(const a of set.links){
+  // mouse and keyboard: the scene follows the word you point at
+  a.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(set,a)});
+  a.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!going)off=setTimeout(()=>show(set,null),120)});   // a short wait, so moving from word to word never flashes the first scene
+  a.addEventListener('focus',()=>{if(a.matches(':focus-visible'))show(set,a)});
+  a.addEventListener('blur',()=>{if(!going)show(set,null)});
+  // finger: the scene shows for a moment, then the page opens
+  let touch=false;a.addEventListener('pointerdown',e=>{touch=e.pointerType!=='mouse';if(touch)fill(set.box)});
+  a.addEventListener('click',e=>{const home=a.dataset.scene==='welcome';
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   if(home){e.preventDefault();if(set.box.closest('dialog')){show(set,a);going=setTimeout(()=>{going=0;menu.close()},touch?HOLD:0)}scrollTo({top:0});return}
+   if(!touch)return;e.preventDefault();clearTimeout(going);show(set,a);going=setTimeout(()=>{location.href=a.href},HOLD)})}}
+const rest=()=>{clearTimeout(going);going=0;sets.forEach(s=>{if(s.box.children.length)show(s,null)})};
+menu.addEventListener('close',rest);addEventListener('pageshow',e=>{if(e.persisted){rest();if(menu.open)menu.close()}});
+$('.open',hero)[0].addEventListener('click',()=>{fill(sets[1].box);menu.showModal();$('.close',menu)[0].focus({focusVisible:false})});
+$('.close',menu)[0].addEventListener('click',()=>menu.close());
+const upright=matchMedia('(max-aspect-ratio:1/1)');upright.addEventListener('change',()=>{if(!upright.matches&&menu.open)menu.close()});
+// computers: fetch the scenes once the page is quiet, so the first hover is instant
+addEventListener('load',()=>{if(matchMedia('(hover:hover)').matches&&!upright.matches)setTimeout(()=>fill(sets[0].box),600)});
+
+// the wall's light falls on the letters: the headline and greeting carry the same piece of wall that is behind them
+const wall=document.getElementById('wall'),got={};
+function have(u){if(!(u in got)){got[u]=false;const i=new Image;i.onload=()=>{got[u]=true;light()};i.src=u}return got[u]}
+function light(){const k=upright.matches?'p':'w',[W,H]=k==='p'?[1080,1920]:[1920,1080],b=wall.getBoundingClientRect(),z=Math.max(b.width/W,b.height/H),w=W*z,h=H*z,x=b.left+(b.width-w)/2,y=b.bottom-h;
+ for(const[s,t]of[['h1','d'],['.hi','c']]){const e=$(s,hero)[0],u=`assets/home/welcome_${k}_${t}.webp`;if(!have(u)){e.classList.remove('ok');e.style.backgroundImage='';continue}
+  e.classList.add('ok');const q=e.getBoundingClientRect();Object.assign(e.style,{backgroundImage:`url(${u})`,backgroundSize:`${w}px ${h}px`,backgroundPosition:`${x-q.left}px ${y-q.top}px`})}}
+addEventListener('resize',light);document.addEventListener('animationend',light);document.fonts&&document.fonts.ready.then(light);
+
+// EN / ES: every text keeps both versions; the choice is shared with the "What We Do" page
+const texts=$('[data-es]').map(e=>[e,e.innerHTML,e.dataset.es]),names=$('[data-es-label]').map(e=>[e,e.getAttribute('aria-label'),e.dataset.esLabel]),langs=$('.lang button');
+function speak(l){const es=l==='es';root.lang=es?'es':'en';texts.forEach(([e,a,b])=>{e.innerHTML=es?b:a});names.forEach(([e,a,b])=>e.setAttribute('aria-label',es?b:a));
+ langs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===root.lang));document.title=es?'LITU | Tú aterrizas. Nosotros hacemos el resto.':'LITU | You land. We take care of the rest.';light()}
+langs.forEach(b=>b.addEventListener('click',()=>{speak(b.dataset.lang);try{localStorage.setItem('litu-lang',root.lang)}catch(e){}}));
+{let l=location.hash==='#es'?'es':location.hash==='#en'?'en':'';if(!l)try{l=localStorage.getItem('litu-lang')}catch(e){}if(l==='es')speak('es')}
+light();
+</script></body></html>

@@ -23,9 +23,9 @@ html:not(.haslang) .nbar.over .nav-lang{background:#FFF9EE;color:#2A2118;text-sh
 html:not(.haslang) .nbar.over .nav-lang button[aria-pressed=true]{background:#0B6868;color:#FFF9EE;text-decoration:none}
 .nbar :focus-visible,.nmenu :focus-visible{outline:3px solid #FFF9EE;outline-offset:4px;border-radius:8px}
 
-/* choosing a page fades it in, the same for every menu link */
+/* every menu choice fades in */
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:.55s;animation-timing-function:ease}}
-.cut .layer,.cut .stage{transition:none!important}.layer.still,.layer.still *{animation:none!important}
+.cut .layer,.cut :is(.stage,.wst){transition:none!important}.layer.still,.layer.still *{animation:none!important}
 
 /* phone menu: the whole screen */
 .nmenu{border:0;padding:0;background:#FCC12C;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;color:#fff;font-family:Archivo,system-ui,sans-serif;--edge:22px}
@@ -42,4 +42,5 @@ html:not(.haslang) .nbar.over .nav-lang button[aria-pressed=true]{background:#0B
 @media (max-aspect-ratio:1/1),(max-height:480px),(max-width:860px){
  .nbar{--edge:22px;--row:44px}.nbar nav{display:none}.util .open{display:block}.util{gap:14px}
  .haslang .nbar .util{right:calc(18px + 112px)}}
-@media (max-height:480px) and (min-aspect-ratio:1/1){.haslang :is(.nbar,.nmenu) .util{right:calc(4.4vw + 62px + 112px)}.nbar,.nmenu .util{--top:14px}.nmenu .util{top:14px}.nmenu nav{top:74px}}
+@media (max-height:480px) and (min-aspect-ratio:1/1){.haslang :is(.nbar,.nmenu) .util{right:calc(4.4vw + 62px + 112px)}.nbar,.nmenu .util{--top:14px}.nmenu .util{top:14px}.nmenu nav{top:74px}
+ .nbar .nlogo{transition:none}[data-part=do] .nbar .nlogo{left:auto;right:4.4vw}[data-part=do] .nbar .util{right:calc(4.4vw + 66px)}}

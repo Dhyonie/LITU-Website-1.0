@@ -60,54 +60,58 @@ a{color:inherit;text-decoration:none}button{all:unset;cursor:pointer}
 .reach .btn{font-size:clamp(17px,1.35cqw,21px);padding:.95em 1.6em;box-shadow:0 6px 18px rgba(0,30,30,.3)}.reach .alt{background:#FFF9EE}.reach .alt:hover{background:#fff}
 .reach .btn:focus-visible{outline-color:#fff}
 
-/* the closing scene comes up out of the teal */
-.end{background:#0C5C5C;color:#FFF9EE;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(16px,3.2svh,36px);padding:max(88px,11svh) max(4.4vw,22px) max(118px,16svh)}
-.end h2{font-weight:900;font-stretch:80%;letter-spacing:-.03em;line-height:.92;font-size:clamp(48px,min(10vw,18svh),180px);max-width:8.2em;text-wrap:balance}
-.end>p{font-size:clamp(17px,min(1.9vw,3.4svh),30px);line-height:1.42;font-weight:500;max-width:25em;text-wrap:balance}
-.end .btn{font-size:clamp(17px,1.35vw,21px);padding:.85em 1.6em}.end .btn:focus-visible{outline-color:#fff}
-.litu{position:absolute;left:max(4.4vw,22px);right:max(4.4vw,22px);bottom:max(20px,3.6svh);border-top:1px solid rgba(255,249,238,.35);padding-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;font-size:15px;line-height:1.45;font-weight:500}
-.litu b{font-weight:800}
+/* the arrow: still and slightly see-through; scroll or tap it for the next section */
+.down{position:absolute;z-index:20;left:50%;bottom:max(6px,1.2svh);translate:-50% 0;width:48px;height:48px;display:grid;place-items:center;color:#fff;opacity:.72;touch-action:manipulation;transition:opacity .2s}
+.down svg{width:clamp(28px,4svh,36px);height:auto;filter:drop-shadow(0 1px 2px rgba(40,28,10,.6)) drop-shadow(0 0 7px rgba(40,28,10,.45))}
+.down:focus-visible{opacity:1;outline-offset:-4px;border-radius:50%}@media (hover:hover){.down:hover{opacity:1}}
+html:not(.js) .down{display:none}
 
 /* phones: picture on top, card low */
 @media (max-aspect-ratio:1/1){
  #home .stage,#contact .stage{width:max(100cqw,56.25cqh);aspect-ratio:9/16;left:calc((100cqw - max(100cqw,56.25cqh))/2);right:auto}
  #contact .stage{left:auto;right:0}
- .kit .stage{width:100%;aspect-ratio:1200/1960;bottom:auto;top:min(0px,calc(100cqh - 214px - 163.33cqw))}
- .kit::after{content:"";position:absolute;inset:auto 0 0;height:calc(100cqh - 163.33cqw - min(0px,calc(100cqh - 214px - 163.33cqw)) + 1px);background:var(--floor)}
+ .kit .stage{width:100%;aspect-ratio:1200/1960;bottom:auto;top:min(0px,calc(100cqh - var(--low) - 163.33cqw))}
+ .kit::after{content:"";position:absolute;inset:auto 0 0;height:calc(100cqh - 163.33cqw - min(0px,calc(100cqh - var(--low) - 163.33cqw)) + 1px);background:var(--floor)}
  #weather{--x:3%;--y:13.06%;--w:46%;--floor:#d9b993}#hygiene{--x:3%;--y:7.35%;--w:46%;--floor:#0d5557}#return{--x:3%;--y:13.88%;--w:46%;--floor:#cfa98d}#pool{--x:3%;--y:10.61%;--w:46%;--floor:#c9b392}
  .stage .bx{-webkit-mask:linear-gradient(90deg,#000 74%,transparent 98%);mask:linear-gradient(90deg,#000 74%,transparent 98%)}
  .kt,[lang=es] .kt{left:22px;right:18px;top:max(76px,10.5cqh);--h:min(13.6cqw,8.2cqh)}[lang=es] .kt{--h:min(12cqw,7.4cqh)}
  #home .kt{top:max(76px,11cqh);--h:min(14.6cqw,8cqh)}[lang=es] #home .kt{--h:min(11.4cqw,6.6cqh)}#home .kt p.d{font-size:clamp(14px,min(3.9cqw,2.1cqh),26px)}
  .hi{font-size:clamp(25px,3.9cqh,46px)}
  .kt p.d{font-size:clamp(15px,min(4.1cqw,2.25cqh),26px);max-width:23em;margin-top:.4em}#return .kt p.d,#pool .kt p.d{max-width:min(23em,68cqw)}
- .go{left:50%;transform:translateX(-50%);white-space:nowrap;bottom:max(20px,3.4cqh)}
- .card{left:12px;right:12px;margin-inline:auto;width:auto;max-width:520px;bottom:12px;padding:14px;max-height:calc(100cqh - 84px)}.o{padding:11px 14px}.o strong{font-size:27px;margin:2px 0}.sum{display:none}
+ .go{left:50%;transform:translateX(-50%);white-space:nowrap;bottom:max(58px,7.4cqh)}
+ .card{left:12px;right:12px;margin-inline:auto;width:auto;max-width:520px;bottom:max(54px,4.8cqh);padding:14px;max-height:calc(100cqh - 126px)}.o{padding:11px 14px}.o strong{font-size:27px;margin:2px 0}.sum{display:none}
  .in summary{min-height:44px;margin-top:2px}
  .reach{left:22px;right:22px;top:calc(max(76px,10.5cqh) + min(13.6cqw,8.2cqh)*1.4 + 118px);bottom:auto;flex-direction:column;align-items:flex-start;gap:10px}.reach .btn{font-size:17px;padding:.8em 1.4em}
- .litu{font-size:14px;display:block}}
+}
 @media (max-aspect-ratio:1/1) and (min-width:600px){#home .kt{top:11cqh;--h:min(12.4cqw,7.6cqh)}[lang=es] #home .kt{--h:min(10.6cqw,6.6cqh)}#home .kt p.d{max-width:52cqw}}
 @media (max-aspect-ratio:1/1) and (max-height:600px){.kit .kt p.d{display:none}}
 /* low windows and phones held sideways */
 @media (min-aspect-ratio:1/1) and (max-height:480px){.kt{top:72px}#home .kt,#home .kt:lang(es){--h:12cqh}.kt p.d{font-size:14px;margin-top:.3em;max-width:22em}.go{bottom:12px;font-size:14px}.kit{--x:3%;--w:17%}#weather,#return,#pool{--x:3%}#weather{--w:17%}#hygiene{--x:7.5%;--y:11.7%;--w:19.2%}#pool{--y:12.7%;--w:19.6%}#return{--x:6%;--y:19.2%;--w:11%}
  .kit .kt{--h:min(5.4cqw,12cqh)}.kit .kt p.d{max-width:calc(100cqw - 330px - 11cqw)}.card{width:310px;bottom:12px;padding:12px;max-height:calc(100cqh - 74px)}.sum{display:none}.o{padding:9px 12px}.o strong{font-size:26px;margin:1px 0}
- .reach{bottom:15cqh}.reach .btn{font-size:15px;padding:.7em 1.2em}.end{gap:10px;padding-block:66px 58px}.end h2{font-size:14svh;max-width:none}.end>p{font-size:15px;max-width:42em}.end .btn{font-size:15px;padding:.65em 1.3em}.litu{padding-top:7px;bottom:9px;font-size:12.5px}}
+ .reach{bottom:15cqh}.reach .btn{font-size:15px;padding:.7em 1.2em}}
 
-/* movement: the values of the What We Do page */
+/* movement: one set of values for every scene */
 .js .layer{visibility:hidden;clip-path:polygon(0 0,0 0,-22% 100%,-22% 100%)}
 .js .layer:first-child{clip-path:none}.js .layer.on{clip-path:polygon(0 0,122% 0,100% 100%,-22% 100%)}.js .layer.show{visibility:visible}
-.js .layer.end{clip-path:none;opacity:0}.js .layer.end.on{opacity:1}
 @keyframes slide{0%{opacity:0;transform:translateX(-45cqw)}12%{opacity:1}82%{transform:translateX(1.6%)}100%{opacity:1;transform:none}}
 @keyframes up{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
 @keyframes cardin{from{opacity:0;translate:0 34px}to{opacity:1;translate:0 0}}
-@keyframes rise{from{opacity:0;transform:translateY(.5em)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:no-preference){
  .js .layer{transition:clip-path .8s cubic-bezier(.6,0,.3,1),visibility 0s .8s}.js .layer.on{transition:clip-path .75s cubic-bezier(.6,0,.3,1)}.js .layer.show{transition-delay:0s,0s}
- .js .layer.end{transition:opacity .7s ease,visibility 0s .8s}.js .layer.end.show{transition:opacity .7s ease}
  .js .stage{transform:scale(1.06);transition:transform 1s ease-in-out}.js .on .stage{transform:none;transition:transform 1.9s cubic-bezier(.2,.7,.2,1)}
- .js .layer:first-child .stage{transform:none}.js.in .layer:first-child .stage{transform:none}
+ .js .layer:first-child .stage{transform:none}
  .js .kit .bx,.js .kit .card{opacity:0}.js .kit.on .card,.js .kit.on .bx{opacity:1}
  .js .kit.on .bx{animation:slide .7s .35s cubic-bezier(.2,.75,.25,1) both}
  .js .on .kt p.d,.js .on .hi{animation:up .6s .3s ease-out both}
  .js .kit.on .card{animation:cardin .6s 1.05s cubic-bezier(.16,1,.3,1) both}
- .js .on .reach{animation:up .6s .55s ease-out both}
- .js .end.on>:not(.litu){animation:rise .8s .3s cubic-bezier(.16,1,.3,1) both}.js .end.on>p{animation-delay:.45s!important}.js .end.on>.btn{animation-delay:.6s!important}.js .end.on>.litu{animation:up .6s .85s ease-out both}}
+ .js .on .reach{animation:up .6s .55s ease-out both}}
+/* contact: greeting, words, buttons and thanks in one column */
+#contact .reach{position:static;margin-top:clamp(14px,3cqh,30px)}#contact .thanks{color:#FFC95A;margin-top:clamp(12px,2.4cqh,26px)}
+/* room for the arrow: under the price card on phones, beside the words where they run along the bottom */
+@media (max-aspect-ratio:1/1){.kit{--low:232px}}
+@media (max-aspect-ratio:1/1) and (max-height:700px){.kit{--low:220px}.card{bottom:40px;max-height:calc(100cqh - 112px)}.down{height:44px;bottom:0}.down svg{width:24px}}
+@media (min-aspect-ratio:1/1) and (max-aspect-ratio:3/2){:is([data-scene="5"],[data-scene="6"]) .down{left:calc(4.4vw + 24px)}}
+@media (min-aspect-ratio:1/1) and (max-height:480px){.down{height:44px;bottom:0}.down svg{width:24px}:is([data-scene="5"],[data-scene="6"],[data-part=kits]) .down{left:34px}#contact .reach{margin-top:9px}#contact .thanks{margin-top:6px}}
+/* round again: Home opens over Contact */
+.js .layer.over{z-index:10;visibility:visible;clip-path:polygon(0 0,0 0,-22% 100%,-22% 100%);transition:none}.js .layer.over.open{clip-path:polygon(0 0,122% 0,100% 100%,-22% 100%)}
+@media (prefers-reduced-motion:no-preference){.js .layer.over.open{transition:clip-path .75s cubic-bezier(.6,0,.3,1)}}

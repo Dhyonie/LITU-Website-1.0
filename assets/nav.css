@@ -1,4 +1,4 @@
-/* LITU navigation bar, the same on every page: words only, in the middle, away when you scroll down, back when you scroll up */
+/* LITU navigation bar, the same on every page: words only, on the right, away when you scroll down, back when you scroll up */
 .soft{--s:74,38,0;color:#fff;text-shadow:0 0 .07em rgba(var(--s),.75),0 .03em .2em rgba(var(--s),.7),0 0 .45em rgba(var(--s),.6),0 0 .8em rgba(var(--s),.4)}
 .nbar{--top:max(24px,4svh);--row:clamp(44px,4.2vw,62px);--edge:4.4vw;position:fixed;z-index:40;inset:0 0 auto;height:0;font:700 clamp(17px,1.32vw,21px)/1.2 Archivo,system-ui,sans-serif;pointer-events:none}
 :is(.nbar,.nmenu) :is(a,.open,.nav-lang button){color:inherit;text-decoration:none;font:inherit;background:none;border:0;padding:0;cursor:pointer;text-shadow:inherit;letter-spacing:inherit}
@@ -8,7 +8,8 @@
 .nbar::before{content:"";position:fixed;inset:0 0 auto;height:calc(var(--top) + var(--row) + 70px);background:linear-gradient(rgba(48,28,6,.42),rgba(48,28,6,.2) 55%,transparent);opacity:0;transition:opacity .35s}
 .nbar.over:not(.away):not(.seen)::before{opacity:1}   /* over the page's own content the words need a little shade; at the top they don't */
 .nbar .nlogo,.nscene .nlogo{position:absolute;left:var(--edge);top:max(20px,3.4svh)}.nlogo img{display:block;width:clamp(48px,4.6vw,68px);height:auto}
-.nbar nav{position:absolute;left:50%;top:var(--top);translate:-50%;height:var(--row);display:flex;align-items:center;gap:clamp(34px,4.6vw,84px);white-space:nowrap}
+.nbar nav{position:absolute;right:calc(var(--edge) + 98px + clamp(30px,3.6vw,64px));top:var(--top);height:var(--row);display:flex;align-items:center;gap:clamp(28px,3.4vw,60px);white-space:nowrap}
+.haslang .nbar nav{right:calc(var(--edge) + 98px + clamp(30px,3.6vw,64px))}
 .nbar nav a{padding:12px 0;transition:opacity .4s}
 .nbar.seen nav a:not(.lit){opacity:.72}
 .util{position:absolute;right:var(--edge);top:var(--top);height:var(--row);display:flex;align-items:center;gap:20px}

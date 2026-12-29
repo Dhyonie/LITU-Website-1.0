@@ -2,195 +2,55 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LITU | Relax and leave it to us.</title>
 <meta name="description" content="LITU looks after your vacation on Aruba: your airport pickup, your groceries and ready-made travel kits.">
-<!-- preview of the new front page: remove this line when it goes live -->
+<!-- preview: remove this line when it goes live -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FCC12C">
 <link rel="icon" href="assets/litu-logo.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@700&display=swap">
-<link rel="stylesheet" href="assets/nav.css">
-<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/leave-it-to-us.html"},"eagerness":"moderate"}]}</script>
-<style>
-*{box-sizing:border-box;margin:0}
-html{color-scheme:light;-webkit-text-size-adjust:100%}
-body{font-family:Archivo,system-ui,sans-serif;background:#FCC12C;color:#2A2118}
-a{color:inherit;text-decoration:none}button{all:unset;cursor:pointer}
-:is(a,button):focus-visible{outline:3px solid #FFF9EE;outline-offset:6px;border-radius:8px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.welcome{position:relative;height:100svh;min-height:560px;overflow:hidden;isolation:isolate}
-.photo,.photo img{position:absolute;inset:0;width:100%;height:100%}
-.photo img{object-fit:cover;object-position:50% 100%}
-/* welcome text */
-.text{position:absolute;z-index:1;left:4.4vw;top:max(118px,17svh);--h:min(7.4vw,13svh)}
-.hi{font:700 calc(var(--h)*.4)/1 Caveat,cursive;width:max-content;margin-bottom:.12em}
-h1{font-weight:900;font-stretch:80%;font-size:var(--h);letter-spacing:-.03em;line-height:.92;color:#0B6868;padding-bottom:.1em}
-h1 span{display:block}
-.d{font-weight:600;font-size:clamp(17px,min(1.55vw,2.9svh),25px);line-height:1.4;max-width:30em;margin-top:.7em;text-wrap:balance}
-.ok{-webkit-background-clip:text;background-clip:text;color:transparent;background-repeat:no-repeat}
-.hi.ok{padding:.3em .35em;margin:-.3em -.35em calc(.12em - .3em);text-shadow:none;filter:drop-shadow(0 .02em .04em rgba(74,38,0,.7)) drop-shadow(0 0 .16em rgba(74,38,0,.4))}
-.text,.go{transition:opacity .45s ease,translate .7s cubic-bezier(.16,1,.3,1)}.peek :is(.text,.go){opacity:0;translate:0 -16px}   /* the slogan steps back while a page's scene is up */
-.go{position:absolute;z-index:1;left:4.4vw;bottom:max(28px,5.5svh);background:#FCC12C;color:#2A2118;font-weight:800;font-size:clamp(17px,1.35vw,21px);padding:.95em 1.8em;border-radius:99px;box-shadow:0 6px 18px rgba(60,40,10,.3);}
-.go:hover{background:#FFD35F}.go:focus-visible{outline-color:#0B4F50;border-radius:99px}
-[lang=es] .text{--h:min(6vw,10.6svh)}
-
-@media (prefers-reduced-motion:no-preference){.text>*{animation:up .7s cubic-bezier(.16,1,.3,1) both}.text .d{animation-delay:.12s}@keyframes up{from{opacity:0;transform:translateY(18px)}}}
-
-/* phones and anything upright */
-@media (max-aspect-ratio:1/1){
- .text{left:22px;right:18px;top:max(84px,13svh);--h:min(15.8vw,8.7svh)}[lang=es] .text{--h:min(11.9vw,7svh)}
- .hi{font-size:clamp(25px,3.9svh,46px)}
- .d{font-size:clamp(15px,min(4.1vw,2.25svh),26px);margin-top:.45em}
- .go{left:50%;transform:translateX(-50%);white-space:nowrap;bottom:max(20px,3.4svh)}}
-@media (max-aspect-ratio:1/1) and (min-width:600px){.text{top:11svh;--h:min(12.4vw,7.6svh)}[lang=es] .text{--h:min(10.6vw,6.6svh)}.d{max-width:52vw}}
-/* phone held sideways */
-@media (max-height:480px) and (min-aspect-ratio:1/1){.welcome{min-height:320px}.text{top:74px;--h:12.5svh}[lang=es] .text{--h:11svh}.d{font-size:14px;margin-top:.3em}.go{bottom:12px;font-size:14px}}
-
-/* the four kits: each on its own wall, two price boxes */
-.kit{position:relative;height:100svh;min-height:680px;overflow:hidden;container-type:size;background:#cbb898;--ink:#FFF9EE;--sh:3,46,48}
-.weather{--ink:#0B6868;--sh:60,44,28}.return{--sh:96,24,14}.pool{--ink:#0B6868;--sh:74,38,0}
-.stage{position:absolute;left:0;bottom:0;width:max(100cqw,177.78cqh);aspect-ratio:16/9}
-.stage picture,.stage .wall{position:absolute;inset:0;width:100%;height:100%;display:block}
-.stage .bx{position:absolute;left:var(--x);bottom:var(--y);width:var(--w);height:auto;-webkit-mask:linear-gradient(90deg,transparent 1%,#000 17%);mask:linear-gradient(90deg,transparent 1%,#000 17%)}
-.weather{--x:19.5%;--y:16.2%;--w:21%}.hygiene{--x:7%;--y:14.2%;--w:21%}.return{--x:19.5%;--y:18.6%;--w:21%}.pool{--x:19.5%;--y:13.4%;--w:21%}
-.kt{position:absolute;z-index:1;left:4.4cqw;top:max(104px,14.5cqh);width:48cqw;--h:min(7.2cqw,12.4cqh)}
-.kt h2{font-weight:900;font-stretch:80%;font-size:var(--h);letter-spacing:-.03em;line-height:.92;color:var(--ink);padding-bottom:.1em;width:max-content;max-width:100%}.kt h2 span{display:block}
-[lang=es] .kt{--h:min(6.2cqw,10.6cqh)}
-.kt p{color:#fff;font-weight:600;font-size:clamp(16px,min(1.5cqw,2.7cqh),24px);line-height:1.4;max-width:23em;margin-top:.3em;text-wrap:balance;--s:var(--sh)}
-.card{position:absolute;z-index:1;right:4.4cqw;top:calc(50% + 22px);translate:0 -50%;width:clamp(372px,30cqw,460px);background:#FFF9EE;border-radius:18px;padding:clamp(18px,2.6cqh,26px);box-shadow:0 14px 40px rgba(40,30,10,.32)}
-.card fieldset{border:0;padding:0;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.o{position:relative;border:2px solid #d8cdb6;border-radius:14px;padding:12px 13px 11px;background:#fff;cursor:pointer;transition:border-color .2s,background .2s}
-.o input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
-.o:has(:checked){border-color:#0B6868;background:#e6f1ee;box-shadow:inset 0 0 0 1px #0B6868}.o:hover{border-color:#0B6868}
-.o:has(:focus-visible){outline:3px solid #0B6868;outline-offset:3px}
-.o b{display:block;font-weight:800;font-size:16px}.o strong{display:block;font-weight:900;font-stretch:80%;font-size:clamp(42px,6cqh,50px);letter-spacing:-.02em;line-height:1.05;font-variant-numeric:tabular-nums}
-.o span{display:block;font-size:14px;font-weight:600;color:#4c4235;line-height:1.3}
-.o i{position:absolute;right:11px;top:11px;width:22px;height:22px;border-radius:50%;border:2px solid #8f8167;display:grid;place-items:center}
-.o :checked~i{background:#0B6868;border-color:#0B6868}.o :checked~i::after,.card li::before{content:"";width:10px;height:5px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px)}
-.card h3{font-size:15px;font-weight:800;margin:clamp(12px,2cqh,18px) 0 8px}
-.card ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(5px,1cqh,9px) 14px;font-size:16px;font-weight:600;line-height:1.25}
-.card li{display:flex;gap:9px;align-items:baseline}.card li::before{flex:none;border-color:#0B6868;transform:rotate(-45deg) translate(3px,-2px)}
-.x{border-top:1px solid #d8cdb6;margin-top:clamp(10px,1.8cqh,16px)}.x h3{margin-top:clamp(10px,1.7cqh,14px)}
-.card:has([value=s]:checked) .x li{color:#5f5444}
-.card:has([value=s]:checked) .x li::before{border:0;width:11px;height:11px;transform:none;background:linear-gradient(#7d6f57,#7d6f57) center/11px 2.5px no-repeat,linear-gradient(#7d6f57,#7d6f57) center/2.5px 11px no-repeat}
-.ds{display:none}.card:has([value=d]:checked) :is(.ds){display:inline}.card:has([value=d]:checked) .ss{display:none}
-.order{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:clamp(14px,2.3cqh,20px);min-height:54px;border-radius:99px;background:#FCC12C;font-weight:800;font-size:17.5px;transition:background .2s}.order:hover{background:#FFD35F}
-.card :focus-visible{outline-color:#0B6868}.order:focus-visible{border-radius:99px}
-.order svg{width:22px;height:22px;flex:none}
-.sum{text-align:center;font-size:14px;font-weight:600;color:#4c4235;margin-top:9px}
-/* phones: the picture on top, the price card over its lower edge */
-@media (max-aspect-ratio:1/1){
- .kit{height:auto;min-height:0;container-type:inline-size;padding-bottom:34px;--ph:min(133.33cqw,74svh)}
- .view{position:relative;height:var(--ph);overflow:hidden}
- .stage{width:100%;aspect-ratio:3/4;-webkit-mask:linear-gradient(#000 92%,transparent);mask:linear-gradient(#000 92%,transparent)}
- .weather{--x:2%;--y:16%;--w:52%}.hygiene{--x:2%;--y:9%;--w:52%}.return{--x:2%;--y:17%;--w:52%}.pool{--x:2%;--y:13%;--w:52%}
- .kt,[lang=es] .kt{left:22px;right:18px;width:auto;top:max(84px,13cqw);--h:min(13.6cqw,96px)}[lang=es] .kt{--h:min(12cqw,84px)}
- .kt p{font-size:clamp(16px,4.2cqw,26px);max-width:17em}:is(.pool,.return) .kt p{max-width:min(17em,69cqw)}
- .stage .bx{-webkit-mask:linear-gradient(90deg,#000 74%,transparent 98%);mask:linear-gradient(90deg,#000 74%,transparent 98%)}
- .card{position:relative;right:auto;top:auto;translate:none;width:min(100% - 28px,560px);margin:-8cqw auto 0;padding:18px}
- .o strong{font-size:50px}.card h3{margin-top:18px}.x{margin-top:16px}.x h3{margin-top:14px}.card ul{gap:9px 14px}}
-@media (min-aspect-ratio:1/1) and (max-height:679px){.kit{height:680px}}
-@media (min-aspect-ratio:1/1) and (max-width:860px){.kt{width:44cqw}.card{right:2.4cqw;width:372px}}
-/* phone held sideways */
-@media (min-aspect-ratio:1/1) and (max-height:480px){.kit{--x:2.5%;--w:14.5%}.kt,[lang=es] .kt{--h:min(5.4cqw,46px);width:calc(100cqw - 372px - 8.4cqw)}.kt p{font-size:16px}.card{right:2.4cqw;width:372px}}
-</style>
-
-</head><body data-page="home">
-<noscript><p style="background:#FCC12C;padding:14px 4.4vw;font-weight:700"><a href="leave-it-to-us.html">What We Do</a> &nbsp; <a href="#bundles">Our Bundles</a> &nbsp; <a href="https://wa.me/2975695090">WhatsApp</a></p></noscript>
-<main>
-<section class="welcome" id="home" aria-label="Welcome" data-es-label="Bienvenida">
- <picture class="photo"><source media="(max-aspect-ratio:1/1)" srcset="assets/home/welcome_p.webp" width="1080" height="1920"><img id="wall" src="assets/home/welcome_w.webp" width="1920" height="1080" fetchpriority="high" alt="A teal car with its trunk open against a sunny gold wall: a suitcase and sun hat, a bag of groceries and two LITU boxes, with the shadows of a palm tree and a parasol"></picture>
- <div class="text">
-  <p class="hi soft" lang="pap">Bon bini na LITU!</p>
-  <h1 data-es="&lt;span>Relájate.&lt;/span> &lt;span>Estás en&lt;/span> &lt;span>nuestras manos.&lt;/span>"><span>Relax and</span> <span>leave it</span> <span>to us.</span></h1>
-  <p class="d soft" data-es="LITU se ocupa de tus vacaciones en Aruba: tu traslado desde el aeropuerto, tu compra y kits de viaje listos.">LITU looks after your vacation on Aruba: your airport pickup, your groceries and ready-made travel kits.</p>
- </div>
- <a class="go" href="leave-it-to-us.html" data-es="Ver Qué Hacemos">See What We Do</a>
-</section>
-
-<div id="bundles">
-<section class="kit weather" id="weather" data-en="Under the Weather Kit" data-kes="Kit Para Sentirte Mejor" data-p="40,75" aria-labelledby="h-weather">
- <div class="view"><div class="stage" aria-hidden="true"><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/kits/weather_p.webp" width="1200" height="1600"><img class="wall" src="assets/kits/weather_w.webp" alt="" width="1920" height="1080" loading="lazy"></picture><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/leave-it-to-us/s5p_1.webp"><img class="bx" src="assets/leave-it-to-us/s5w_1.webp" alt="" width="573" height="392" loading="lazy"></picture></div>
- <div class="kt"><h2 id="h-weather" data-es="&lt;span>Kit Para&lt;/span> &lt;span>Sentirte Mejor&lt;/span>"><span>Under the</span> <span>Weather Kit</span></h2><p class="soft" data-es="La cajita de rescate para los imprevistos de las vacaciones: sol, mosquitos y malas noches.">The little rescue box for vacation hiccups: sun, mosquitoes and rough nights.</p></div></div>
- <div class="card">
-  <fieldset><legend class="sr" data-es="Elige tu tamaño">Choose your size</legend>
-   <label class="o"><input type="radio" name="weather" value="s" checked><i></i><b data-es="Estándar">Standard</b><strong>$40</strong><span data-es="4 artículos">4 items</span></label>
-   <label class="o"><input type="radio" name="weather" value="d"><i></i><b>Deluxe</b><strong>$75</strong><span data-es="7 artículos, +$35">7 items, +$35</span></label></fieldset>
-  <h3 data-es="Dentro de la caja">Inside the box</h3><ul><li><span data-es="Sobre de Advil">Advil packet</span></li><li><span data-es="Vitamina C">Vitamin C</span></li><li><span data-es="Repelente">Repellent</span></li><li><span data-es="Pomada para quemaduras / dolor">Burn / pain relief ointment</span></li></ul>
-  <div class="x"><h3><span class="ss" data-es="Deluxe también incluye">Deluxe also adds</span><span class="ds" data-es="Tus extras Deluxe">Your Deluxe extras</span></h3><ul><li><span data-es="Alivio para la garganta">Sore throat relief</span></li><li><span data-es="Vapo rub">Vapo rub</span></li><li><span data-es="Glacial Breathe Again (Alcolado)">Glacial Breathe Again (Alcolado)</span></li></ul></div>
-  <a class="order" target="_blank" rel="noopener" href="https://wa.me/2975695090"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-es="Pedir Por WhatsApp">Order On WhatsApp</span></a>
-  <p class="sum" aria-live="polite"></p>
- </div>
-</section>
-<section class="kit hygiene" id="hygiene" data-en="Hygiene Bundle" data-kes="Kit de Higiene" data-p="30,45" aria-labelledby="h-hygiene">
- <div class="view"><div class="stage" aria-hidden="true"><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/kits/hygiene_p.webp" width="1200" height="1600"><img class="wall" src="assets/kits/hygiene_w.webp" alt="" width="1920" height="1080" loading="lazy"></picture><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/leave-it-to-us/s5p_0.webp"><img class="bx" src="assets/leave-it-to-us/s5w_0.webp" alt="" width="722" height="383" loading="lazy"></picture></div>
- <div class="kt"><h2 id="h-hygiene" data-es="&lt;span>Kit de&lt;/span> &lt;span>Higiene&lt;/span>"><span>Hygiene</span> <span>Bundle</span></h2><p class="soft" data-es="Lo básico, esperándote en el baño por si olvidaste algo.">Fresh basics waiting on the bathroom shelf for anything left behind.</p></div></div>
- <div class="card">
-  <fieldset><legend class="sr" data-es="Elige tu tamaño">Choose your size</legend>
-   <label class="o"><input type="radio" name="hygiene" value="s" checked><i></i><b data-es="Estándar">Standard</b><strong>$30</strong><span data-es="5 artículos">5 items</span></label>
-   <label class="o"><input type="radio" name="hygiene" value="d"><i></i><b>Deluxe</b><strong>$45</strong><span data-es="8 artículos, +$15">8 items, +$15</span></label></fieldset>
-  <h3 data-es="Dentro de la caja">Inside the box</h3><ul><li><span data-es="Pasta dental">Toothpaste</span></li><li><span data-es="Cepillo de dientes">Toothbrush</span></li><li><span data-es="Loción">Lotion</span></li><li><span data-es="Hilo dental">Floss</span></li><li><span data-es="Desodorante">Deodorant</span></li></ul>
-  <div class="x"><h3><span class="ss" data-es="Deluxe también incluye">Deluxe also adds</span><span class="ds" data-es="Tus extras Deluxe">Your Deluxe extras</span></h3><ul><li><span data-es="Hisopos">Q-tips</span></li><li><span data-es="Rasuradora">Razor</span></li><li><span data-es="Mini enjuague bucal">Mini mouthwash</span></li></ul></div>
-  <a class="order" target="_blank" rel="noopener" href="https://wa.me/2975695090"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-es="Pedir Por WhatsApp">Order On WhatsApp</span></a>
-  <p class="sum" aria-live="polite"></p>
- </div>
-</section>
-<section class="kit return" id="return" data-en="Return Flight Essentials" data-kes="Kit Vuelo de Regreso" data-p="25,35" aria-labelledby="h-return">
- <div class="view"><div class="stage" aria-hidden="true"><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/kits/return_p.webp" width="1200" height="1600"><img class="wall" src="assets/kits/return_w.webp" alt="" width="1920" height="1080" loading="lazy"></picture><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/leave-it-to-us/s5p_3.webp"><img class="bx" src="assets/leave-it-to-us/s5w_3.webp" alt="" width="592" height="393" loading="lazy"></picture></div>
- <div class="kt"><h2 id="h-return" data-es="&lt;span>Kit Vuelo&lt;/span> &lt;span>de Regreso&lt;/span>"><span>Return Flight</span> <span>Essentials</span></h2><p class="soft" data-es="Todo lo que necesitas para el viaje de regreso, empacado y listo junto a la puerta.">Everything a guest needs for the trip home, packed and ready by the door.</p></div></div>
- <div class="card">
-  <fieldset><legend class="sr" data-es="Elige tu tamaño">Choose your size</legend>
-   <label class="o"><input type="radio" name="return" value="s" checked><i></i><b data-es="Estándar">Standard</b><strong>$25</strong><span data-es="4 artículos">4 items</span></label>
-   <label class="o"><input type="radio" name="return" value="d"><i></i><b>Deluxe</b><strong>$35</strong><span data-es="6 artículos, +$10">6 items, +$10</span></label></fieldset>
-  <h3 data-es="Dentro de la caja">Inside the box</h3><ul><li><span data-es="Desinfectante de manos">Hand sanitizer</span></li><li><span data-es="Toallitas húmedas">Wet wipes</span></li><li><span data-es="Pañuelos">Tissue</span></li><li><span data-es="Bálsamo labial">Lip balm</span></li></ul>
-  <div class="x"><h3><span class="ss" data-es="Deluxe también incluye">Deluxe also adds</span><span class="ds" data-es="Tus extras Deluxe">Your Deluxe extras</span></h3><ul><li><span data-es="Mentas / chicle">Mints / gum</span></li><li><span data-es="Sobres de electrolitos">Electrolyte packets</span></li></ul></div>
-  <a class="order" target="_blank" rel="noopener" href="https://wa.me/2975695090"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-es="Pedir Por WhatsApp">Order On WhatsApp</span></a>
-  <p class="sum" aria-live="polite"></p>
- </div>
-</section>
-<section class="kit pool" id="pool" data-en="Outdoor &amp; Pool Fun Kit" data-kes="Kit Diversión en la Piscina" data-p="47,95" aria-labelledby="h-pool">
- <div class="view"><div class="stage" aria-hidden="true"><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/kits/pool_p.webp" width="1200" height="1600"><img class="wall" src="assets/kits/pool_w.webp" alt="" width="1920" height="1080" loading="lazy"></picture><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/leave-it-to-us/s5p_2.webp"><img class="bx" src="assets/leave-it-to-us/s5w_2.webp" alt="" width="582" height="394" loading="lazy"></picture></div>
- <div class="kt"><h2 id="h-pool" data-es="&lt;span>Kit Diversión&lt;/span> &lt;span>en la Piscina&lt;/span>"><span>Outdoor &amp;</span> <span>Pool Fun Kit</span></h2><p class="soft" data-es="Juguetes listos para la piscina desde que llegas. Día de piscina al instante.">Splash-ready toys waiting when guests walk in. Instant pool day.</p></div></div>
- <div class="card">
-  <fieldset><legend class="sr" data-es="Elige tu tamaño">Choose your size</legend>
-   <label class="o"><input type="radio" name="pool" value="s" checked><i></i><b data-es="Estándar">Standard</b><strong>$47</strong><span data-es="4 artículos">4 items</span></label>
-   <label class="o"><input type="radio" name="pool" value="d"><i></i><b>Deluxe</b><strong>$95</strong><span data-es="7 artículos, +$48">7 items, +$48</span></label></fieldset>
-  <h3 data-es="Dentro de la caja">Inside the box</h3><ul><li><span data-es="Flotador / fideo">Floaty / noodle</span></li><li><span data-es="Pistola de agua">Water gun</span></li><li><span data-es="Pelota de piscina">Pool ball</span></li><li><span data-es="Gafas de natación para niños">Kids goggles</span></li></ul>
-  <div class="x"><h3><span class="ss" data-es="Deluxe también incluye">Deluxe also adds</span><span class="ds" data-es="Tus extras Deluxe">Your Deluxe extras</span></h3><ul><li><span data-es="Dona inflable">Water donut</span></li><li><span data-es="Colchón inflable">Water bed</span></li><li><span data-es="Gafas de natación para adultos">Adult goggles</span></li></ul></div>
-  <a class="order" target="_blank" rel="noopener" href="https://wa.me/2975695090"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-es="Pedir Por WhatsApp">Order On WhatsApp</span></a>
-  <p class="sum" aria-live="polite"></p>
- </div>
-</section>
-</div>
-</main>
-
+<link rel="stylesheet" href="assets/scenes.css"><link rel="stylesheet" href="assets/nav.css">
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*.html"},"eagerness":"moderate"}]}</script>
+<script>document.documentElement.className='js'</script>
+</head><body data-page="home" data-es-title="LITU | Relájate. Estás en nuestras manos.">
+<main><div id="track" style="--n:6"><div class="pin">
+<section class="layer gold" id="home" data-pic="home/welcome" aria-label="Welcome" data-es-label="Bienvenida"><div class="stage" aria-hidden="true"><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/home/welcome_p.webp" width="1080" height="1920"><img class="wall" src="assets/home/welcome_w.webp" alt="" width="1920" height="1080" fetchpriority="high"></picture></div>
+ <div class="kt"><p class="hi soft" lang="pap" data-map="c">Bon bini na LITU!</p><h1 data-map="d" data-es="&lt;span>Relájate.&lt;/span> &lt;span>Estás en&lt;/span> &lt;span>nuestras manos.&lt;/span>"><span>Relax and</span> <span>leave it</span> <span>to us.</span></h1>
+ <p class="d soft" data-es="LITU se ocupa de tus vacaciones en Aruba: tu traslado desde el aeropuerto, tu compra y kits de viaje listos.">LITU looks after your vacation on Aruba: your airport pickup, your groceries and ready-made travel kits.</p></div>
+ <a class="go" href="leave-it-to-us.html" data-es="Ver Qué Hacemos">See What We Do</a></section>
+<section class="layer kit cream" id="weather" data-pic="kits/weather" data-en="Under the Weather Kit" data-kes="Kit Para Sentirte Mejor" data-p="40,75" aria-labelledby="h-weather"><div class="stage" aria-hidden="true"><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/kits/weather_p.webp" width="1200" height="1960"><img class="wall" src="assets/kits/weather_w.webp" alt="" width="1920" height="1080" loading="lazy"></picture><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/leave-it-to-us/s5p_1.webp"><img class="bx" src="assets/leave-it-to-us/s5w_1.webp" alt="" width="573" height="392" loading="lazy"></picture></div>
+ <div class="kt"><h2 id="h-weather" data-map="d" data-es="&lt;span>Kit Para&lt;/span> &lt;span>Sentirte Mejor&lt;/span>"><span>Under the</span> <span>Weather Kit</span></h2><p class="d soft" data-es="La cajita de rescate para los imprevistos de las vacaciones: sol, mosquitos y malas noches.">The little rescue box for vacation hiccups: sun, mosquitoes and rough nights.</p></div>
+ <div class="card"><fieldset><legend class="sr" data-es="Elige tu tamaño">Choose your size</legend>
+  <label class="o"><input type="radio" name="weather" value="s" checked><i></i><b data-es="Estándar">Standard</b><strong>$40</strong><span data-es="4 artículos">4 items</span></label>
+  <label class="o"><input type="radio" name="weather" value="d"><i></i><b>Deluxe</b><strong>$75</strong><span data-es="7 artículos">7 items</span></label></fieldset>
+  <details class="in"><summary data-es="Ver qué incluye">See what’s inside</summary><ul><li><span data-es="Sobre de Advil">Advil packet</span></li><li><span data-es="Vitamina C">Vitamin C</span></li><li><span data-es="Repelente">Repellent</span></li><li><span data-es="Pomada para quemaduras / dolor">Burn / pain relief ointment</span></li></ul>
+  <div class="x"><h3><span class="ss" data-es="Deluxe también incluye">Deluxe also adds</span><span class="ds" data-es="Tus extras Deluxe">Your Deluxe extras</span></h3><ul><li><span data-es="Alivio para la garganta">Sore throat relief</span></li><li><span data-es="Vapo rub">Vapo rub</span></li><li><span data-es="Glacial Breathe Again (Alcolado)">Glacial Breathe Again (Alcolado)</span></li></ul></div></details>
+  <a class="btn order" target="_blank" rel="noopener" href="https://wa.me/2975695090"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-es="Pedir Por WhatsApp">Order On WhatsApp</span></a><p class="sum" aria-live="polite"></p></div></section>
+<section class="layer kit teal" id="hygiene" data-pic="kits/hygiene" data-en="Hygiene Bundle" data-kes="Kit de Higiene" data-p="30,45" aria-labelledby="h-hygiene"><div class="stage" aria-hidden="true"><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/kits/hygiene_p.webp" width="1200" height="1960"><img class="wall" src="assets/kits/hygiene_w.webp" alt="" width="1920" height="1080" loading="lazy"></picture><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/leave-it-to-us/s5p_0.webp"><img class="bx" src="assets/leave-it-to-us/s5w_0.webp" alt="" width="722" height="383" loading="lazy"></picture></div>
+ <div class="kt"><h2 id="h-hygiene" data-map="d" data-es="&lt;span>Kit de&lt;/span> &lt;span>Higiene&lt;/span>"><span>Hygiene</span> <span>Bundle</span></h2><p class="d soft" data-es="Lo básico, esperándote en el baño por si olvidaste algo.">Fresh basics waiting on the bathroom shelf for anything left behind.</p></div>
+ <div class="card"><fieldset><legend class="sr" data-es="Elige tu tamaño">Choose your size</legend>
+  <label class="o"><input type="radio" name="hygiene" value="s" checked><i></i><b data-es="Estándar">Standard</b><strong>$30</strong><span data-es="5 artículos">5 items</span></label>
+  <label class="o"><input type="radio" name="hygiene" value="d"><i></i><b>Deluxe</b><strong>$45</strong><span data-es="8 artículos">8 items</span></label></fieldset>
+  <details class="in"><summary data-es="Ver qué incluye">See what’s inside</summary><ul><li><span data-es="Pasta dental">Toothpaste</span></li><li><span data-es="Cepillo de dientes">Toothbrush</span></li><li><span data-es="Loción">Lotion</span></li><li><span data-es="Hilo dental">Floss</span></li><li><span data-es="Desodorante">Deodorant</span></li></ul>
+  <div class="x"><h3><span class="ss" data-es="Deluxe también incluye">Deluxe also adds</span><span class="ds" data-es="Tus extras Deluxe">Your Deluxe extras</span></h3><ul><li><span data-es="Hisopos">Q-tips</span></li><li><span data-es="Rasuradora">Razor</span></li><li><span data-es="Mini enjuague bucal">Mini mouthwash</span></li></ul></div></details>
+  <a class="btn order" target="_blank" rel="noopener" href="https://wa.me/2975695090"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-es="Pedir Por WhatsApp">Order On WhatsApp</span></a><p class="sum" aria-live="polite"></p></div></section>
+<section class="layer kit coral" id="return" data-pic="kits/return" data-en="Return Flight Essentials" data-kes="Kit Vuelo de Regreso" data-p="25,35" aria-labelledby="h-return"><div class="stage" aria-hidden="true"><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/kits/return_p.webp" width="1200" height="1960"><img class="wall" src="assets/kits/return_w.webp" alt="" width="1920" height="1080" loading="lazy"></picture><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/leave-it-to-us/s5p_3.webp"><img class="bx" src="assets/leave-it-to-us/s5w_3.webp" alt="" width="592" height="393" loading="lazy"></picture></div>
+ <div class="kt"><h2 id="h-return" data-map="d" data-es="&lt;span>Kit Vuelo&lt;/span> &lt;span>de Regreso&lt;/span>"><span>Return Flight</span> <span>Essentials</span></h2><p class="d soft" data-es="Todo lo que necesitas para el viaje de regreso, empacado y listo junto a la puerta.">Everything a guest needs for the trip home, packed and ready by the door.</p></div>
+ <div class="card"><fieldset><legend class="sr" data-es="Elige tu tamaño">Choose your size</legend>
+  <label class="o"><input type="radio" name="return" value="s" checked><i></i><b data-es="Estándar">Standard</b><strong>$25</strong><span data-es="4 artículos">4 items</span></label>
+  <label class="o"><input type="radio" name="return" value="d"><i></i><b>Deluxe</b><strong>$35</strong><span data-es="6 artículos">6 items</span></label></fieldset>
+  <details class="in"><summary data-es="Ver qué incluye">See what’s inside</summary><ul><li><span data-es="Desinfectante de manos">Hand sanitizer</span></li><li><span data-es="Toallitas húmedas">Wet wipes</span></li><li><span data-es="Pañuelos">Tissue</span></li><li><span data-es="Bálsamo labial">Lip balm</span></li></ul>
+  <div class="x"><h3><span class="ss" data-es="Deluxe también incluye">Deluxe also adds</span><span class="ds" data-es="Tus extras Deluxe">Your Deluxe extras</span></h3><ul><li><span data-es="Mentas / chicle">Mints / gum</span></li><li><span data-es="Sobres de electrolitos">Electrolyte packets</span></li></ul></div></details>
+  <a class="btn order" target="_blank" rel="noopener" href="https://wa.me/2975695090"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-es="Pedir Por WhatsApp">Order On WhatsApp</span></a><p class="sum" aria-live="polite"></p></div></section>
+<section class="layer kit gold" id="pool" data-pic="kits/pool" data-en="Outdoor &amp; Pool Fun Kit" data-kes="Kit Diversión en la Piscina" data-p="47,95" aria-labelledby="h-pool"><div class="stage" aria-hidden="true"><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/kits/pool_p.webp" width="1200" height="1960"><img class="wall" src="assets/kits/pool_w.webp" alt="" width="1920" height="1080" loading="lazy"></picture><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/leave-it-to-us/s5p_2.webp"><img class="bx" src="assets/leave-it-to-us/s5w_2.webp" alt="" width="582" height="394" loading="lazy"></picture></div>
+ <div class="kt"><h2 id="h-pool" data-map="d" data-es="&lt;span>Kit Diversión&lt;/span> &lt;span>en la Piscina&lt;/span>"><span>Outdoor &amp;</span> <span>Pool Fun Kit</span></h2><p class="d soft" data-es="Juguetes listos para la piscina desde que llegas. Día de piscina al instante.">Splash-ready toys waiting when guests walk in. Instant pool day.</p></div>
+ <div class="card"><fieldset><legend class="sr" data-es="Elige tu tamaño">Choose your size</legend>
+  <label class="o"><input type="radio" name="pool" value="s" checked><i></i><b data-es="Estándar">Standard</b><strong>$47</strong><span data-es="4 artículos">4 items</span></label>
+  <label class="o"><input type="radio" name="pool" value="d"><i></i><b>Deluxe</b><strong>$95</strong><span data-es="7 artículos">7 items</span></label></fieldset>
+  <details class="in"><summary data-es="Ver qué incluye">See what’s inside</summary><ul><li><span data-es="Flotador / fideo">Floaty / noodle</span></li><li><span data-es="Pistola de agua">Water gun</span></li><li><span data-es="Pelota de piscina">Pool ball</span></li><li><span data-es="Gafas de natación para niños">Kids goggles</span></li></ul>
+  <div class="x"><h3><span class="ss" data-es="Deluxe también incluye">Deluxe also adds</span><span class="ds" data-es="Tus extras Deluxe">Your Deluxe extras</span></h3><ul><li><span data-es="Dona inflable">Water donut</span></li><li><span data-es="Colchón inflable">Water bed</span></li><li><span data-es="Gafas de natación para adultos">Adult goggles</span></li></ul></div></details>
+  <a class="btn order" target="_blank" rel="noopener" href="https://wa.me/2975695090"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-es="Pedir Por WhatsApp">Order On WhatsApp</span></a><p class="sum" aria-live="polite"></p></div></section>
+<section class="layer end" id="about" aria-labelledby="h-end"><h2 id="h-end" data-es="Nosotros nos encargamos.">We’ve got you covered.</h2><p data-es="Desde el aeropuerto hasta la nevera llena y un kit para lo que olvidaste: cuéntanos qué necesitas y nosotros nos encargamos.">From the airport to a stocked fridge and a kit for whatever you forgot: tell us what you need, and we’ll take care of it.</p><a class="btn" href="contact.html" data-es="Hablemos">Talk To Us</a><footer class="litu"><p><b>LITU, Leave It To Us.</b> <span data-es="Traslados del aeropuerto, compra y kits de viaje en Aruba.">Airport pickup, groceries and travel kits on Aruba.</span></p><p data-es="Lo esencial, preparado con cariño.">Essentials, assembled with care.</p></footer></section>
+</div></div></main>
 <script src="assets/nav.js"></script>
-<script>
-const root=document.documentElement,$=(s,e=document)=>[...e.querySelectorAll(s)],hero=document.getElementById('home'),upright=matchMedia('(max-aspect-ratio:1/1)');
-
-// the wall's light falls on the letters: each headline (and the greeting) carries the same piece of wall that is behind it
-const wall=document.getElementById('wall'),got={};
-function have(u){if(!(u in got)){got[u]=false;const i=new Image;i.onload=()=>{got[u]=true;light()};i.src=u}return got[u]}
-function paint(e,u,x,y,w,h){if(!have(u)){e.classList.remove('ok');e.style.backgroundImage='';return}
- e.classList.add('ok');const q=e.getBoundingClientRect();Object.assign(e.style,{backgroundImage:`url(${u})`,backgroundSize:`${w}px ${h}px`,backgroundPosition:`${x-q.left}px ${y-q.top}px`})}
-const near=new Set;
-function light(){const k=upright.matches?'p':'w',[W,H]=k==='p'?[1080,1920]:[1920,1080],b=wall.getBoundingClientRect(),z=Math.max(b.width/W,b.height/H),w=W*z,h=H*z,x=b.left+(b.width-w)/2,y=b.bottom-h;
- for(const[s,t]of[['h1','d'],['.hi','c']])paint($(s,hero)[0],`assets/home/welcome_${k}_${t}.webp`,x,y,w,h);
- near.forEach(s=>{const b=$('.stage',s)[0].getBoundingClientRect();paint($('h2',s)[0],`assets/kits/${s.id}_${k}_d.webp`,b.left,b.top,b.width,b.height)})}
-const see=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){near.add(e.target);see.unobserve(e.target)}});light()},{rootMargin:'120% 0px'});
-$('.kit').forEach(s=>see.observe(s));
-addEventListener('resize',light);document.addEventListener('animationend',light);document.fonts&&document.fonts.ready.then(light);
-
-// the order button always says what you chose: kit, size, price and language
-function kits(){const es=root.lang==='es';$('.kit').forEach(s=>{const d=$('[value=d]',s)[0].checked,n=es?s.dataset.kes:s.dataset.en,p=s.dataset.p.split(',')[+d],z=d?'Deluxe':es?'Estándar':'Standard';
- $('.order',s)[0].href='https://wa.me/2975695090?text='+encodeURIComponent(es?`¡Hola LITU! Quisiera pedir el ${n} (${z}, $${p}).`:`Hi LITU! I'd like to order the ${n} (${z}, $${p}).`);
- const t=`${n} ${z}, $${p}`,o=$('.sum',s)[0];if(o.textContent!==t)o.textContent=t})}
-document.addEventListener('change',e=>{if(e.target.matches('.kit input'))kits()});
-
-// EN / ES: every text keeps both versions; the choice is shared with the "What We Do" page
-const texts=$('[data-es]').map(e=>[e,e.innerHTML,e.dataset.es]),names=$('[data-es-label]').map(e=>[e,e.getAttribute('aria-label'),e.dataset.esLabel]),langs=$('.lang button');
-function speak(l){const es=l==='es';root.lang=es?'es':'en';texts.forEach(([e,a,b])=>{e.innerHTML=es?b:a});names.forEach(([e,a,b])=>e.setAttribute('aria-label',es?b:a));
- langs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===root.lang));kits();document.title=es?'LITU | Relájate. Estás en nuestras manos.':'LITU | Relax and leave it to us.';light()}
-langs.forEach(b=>b.addEventListener('click',()=>{speak(b.dataset.lang);try{localStorage.setItem('litu-lang',root.lang)}catch(e){}}));
-{let l=location.hash==='#es'?'es':location.hash==='#en'?'en':'';if(!l)try{l=localStorage.getItem('litu-lang')}catch(e){}if(l==='es')speak('es');else kits()}
-light();if(location.hash==='#bundles')document.getElementById('bundles').scrollIntoView({behavior:'instant'});
-</script></body></html>
+<script src="assets/scenes.js"></script>
+</body></html>

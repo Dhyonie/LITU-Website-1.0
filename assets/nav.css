@@ -54,3 +54,6 @@ html:not(.haslang) .nbar.over .nav-lang button[aria-pressed=true]{background:#0B
  .haslang .nbar .util{right:calc(18px + 112px)}}
 @media (max-height:480px) and (min-aspect-ratio:1/1){.haslang :is(.nbar,.nmenu) .util{right:calc(4.4vw + 62px + 112px)}.nbar,.nmenu .util{--top:14px}.nmenu .util{top:14px}.nmenu nav{top:74px}
  .nbar .nlogo{transition:none}[data-part=do] .nbar .nlogo{left:auto;right:4.4vw}[data-part=do] .nbar .util{right:calc(4.4vw + 74px)}}
+/* short phones: the bar sits a little higher, so the logo stays clear of the words */
+@media (max-aspect-ratio:1/1) and (max-height:690px){.haslang .nbar{--top:max(8px,3.4svh - 14px)}.haslang .nmenu .util{top:max(8px,3.4svh - 14px)!important}:is(.nbar,.nmenu)>.nlogo{top:max(8px,3.4svh - 14px)}}
+@media (max-aspect-ratio:1/1) and (max-height:520px){.nlogo{--lg:50px}.haslang .nbar{--top:4px}.haslang .nmenu .util{top:4px!important}:is(.nbar,.nmenu)>.nlogo{top:6px}.nmenu nav{top:70px}}

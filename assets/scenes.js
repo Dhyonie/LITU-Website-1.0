@@ -48,12 +48,12 @@ document.addEventListener('touchstart',e=>{const t=e.touches[0];sw=e.touches.len
 document.addEventListener('touchmove',e=>{if(!sw||e.touches.length>1){sw=null;return}if(e.cancelable)e.preventDefault();if(sw.done)return;
  const t=e.touches[0],dy=sw.y-t.clientY,dx=sw.x-t.clientX;if(Math.abs(dy)<22||Math.abs(dy)<Math.abs(dx))return;sw.done=true;go(dy>0?1:-1)},{passive:false});
 document.addEventListener('touchend',()=>{sw=null},{passive:true});
-const WALL=l=>/return|pool/.test(l.id)?'assets/home/contact_w_c.webp':l.dataset.pic?`assets/${l.dataset.pic}_w_c.webp`:`assets/leave-it-to-us/${l.classList.contains('s1')?'s1w_c':l.className.match(/\bs\d/)[0]+'w_h'}.webp`,pill=$('.nbar .pill')[0];
+const WALL=l=>P(/return|pool/.test(l.id)?'assets/home/contact_w_c.webp':l.dataset.pic?`assets/${l.dataset.pic}_w_c.webp`:`assets/leave-it-to-us/${l.classList.contains('s1')?'s1w_c':l.className.match(/\bs\d/)[0]+'w_h'}.webp`),pill=$('.nbar .pill')[0];
 function paint(){if(!pill||!pill.offsetWidth)return;const l=L[shown],st=$('.stage,.wst.w',l)[0],u=WALL(l);if(!st||!have(u)){pill.style.backgroundImage='';return}const b=st.getBoundingClientRect(),r=pill.getBoundingClientRect();Object.assign(pill.style,{backgroundImage:`url(${u})`,backgroundSize:`${b.width}px ${b.height}px`,backgroundPosition:`${b.left-r.left}px ${b.top-r.top}px`})}
 // texture mapping: each headline carries the piece of wall that is behind it, and follows it while the picture moves
-const got={};function have(u){if(!(u in got)){got[u]=false;const i=new Image;i.onload=()=>{got[u]=true;light()};i.src=u}return got[u]}
+const got={},P=u=>window.pic?pic(u):u;function have(u){if(!(u in got)){got[u]=false;const i=new Image;i.onload=()=>{got[u]=true;light()};i.src=u}return got[u]}
 function light(){paint();const k=upright.matches?'p':'w';for(const l of L){if(!l.matches('.show,.over')&&root.classList.contains('js'))continue;const st=$('.stage,.wst.'+k,l)[0];if(!st)continue;const b=st.getBoundingClientRect();
- for(const e of $('[data-map],.lit',l)){const u=e.dataset.map?`assets/${l.dataset.pic}_${k}_${e.dataset.map}.webp`:`assets/${e.dataset[k]}.webp`;if(!have(u)){e.classList.remove('ok');e.style.backgroundImage='';continue}
+ for(const e of $('[data-map],.lit',l)){const u=P(e.dataset.map?`assets/${l.dataset.pic}_${k}_${e.dataset.map}.webp`:`assets/${e.dataset[k]}.webp`);if(!have(u)){e.classList.remove('ok');e.style.backgroundImage='';continue}
   const r=e.getBoundingClientRect();e.classList.add('ok');Object.assign(e.style,{backgroundImage:`url(${u})`,backgroundSize:`${b.width}px ${b.height}px`,backgroundPosition:`${b.left-r.left}px ${b.top-r.top}px`})}}}
 let until=0,run=0;function follow(){light();run=performance.now()<until?requestAnimationFrame(follow):0}
 function moving(){until=performance.now()+2500;if(!run)run=requestAnimationFrame(follow)}

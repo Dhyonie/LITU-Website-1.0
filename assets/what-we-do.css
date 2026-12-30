@@ -254,3 +254,6 @@
 @media(max-aspect-ratio:1/1) and (max-width:295px){.pin-b em{display:none}.pin-b span,.pin-b.v2 span,[lang=es] .pin-b.v2 span{padding:.45em .7em;left:34px}.pin-b.v0 span,.pin-b.l span{left:auto}.pin-b.v0 span{left:50%}}
 @media(max-height:330px) and (min-aspect-ratio:1/1){.steps li,.s4 .steps li,[lang=es] .s4 .steps li{top:85%;line-height:1.1;gap:.15em}}
 @media(max-height:290px) and (min-aspect-ratio:1/1){.wl .wd{font-size:13px;line-height:1.3}.steps li,.s4 .steps li,[lang=es] .s4 .steps li{top:82.5%;font-size:10px}.steps b{font-size:1.3em}}
+@media(max-height:480px) and (min-aspect-ratio:1/1) and (max-width:620px){.s7 h2{--fs:8.4vw}}
+/* very tall, narrow screens (a folded phone): the kit names wrap instead of running off the side */
+@media(max-aspect-ratio:43/100){.kits li{width:23.5%}}

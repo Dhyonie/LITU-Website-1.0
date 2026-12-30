@@ -13,9 +13,9 @@
 .nbar nav a{padding:12px 0;position:relative;z-index:1;transition:color .35s ease}
 /* the pill: where you are. Its colour is a LITU colour that stands out on the wall of each scene */
 :root{--pill:#0B6868;--ptext:#FFF9EE}
-:is([data-scene="2"],[data-scene="5"],[data-scene="13"]){--pill:#FF9A8B;--ptext:#2A2118}
+:is([data-scene="2"],[data-scene="5"]){--pill:#FF9A8B;--ptext:#2A2118}
 :is([data-scene="4"],[data-scene="8"],[data-scene="9"],[data-scene="10"]){--pill:#FFC62E;--ptext:#2A2118}
-:is([data-scene="7"],[data-scene="11"]){--pill:#FFF3DC;--ptext:#2A2118}
+:is([data-scene="7"],[data-scene="11"],[data-scene="13"]){--pill:#FFF3DC;--ptext:#2A2118}
 .pill{position:absolute;top:50%;height:2.2em;margin:-1.1em -.95em 0;padding:0 .95em;box-sizing:content-box;border-radius:99px;opacity:0;background:var(--pill);background-blend-mode:multiply;box-shadow:0 2px 7px rgba(40,24,6,.32);transition:left .5s cubic-bezier(.3,.8,.3,1),width .5s cubic-bezier(.3,.8,.3,1),background-color .45s ease,opacity .3s}
 .pill.in{opacity:1}
 .nbar nav a[aria-current],.nmenu nav a[aria-current]{color:var(--ptext);text-shadow:none}

@@ -60,11 +60,12 @@ a{color:inherit;text-decoration:none}button{all:unset;cursor:pointer}
 .reach .btn{font-size:clamp(17px,1.35cqw,21px);padding:.95em 1.6em;box-shadow:0 6px 18px rgba(0,30,30,.3)}.reach .alt{background:#FFF9EE}.reach .alt:hover{background:#fff}
 .reach .btn:focus-visible{outline-color:#fff}
 
-/* the arrow: still and slightly see-through; scroll or tap it for the next section */
-.down{position:absolute;z-index:20;left:50%;bottom:max(6px,1.2svh);translate:-50% 0;width:48px;height:48px;display:grid;place-items:center;color:#fff;opacity:.72;touch-action:manipulation;transition:opacity .2s}
-.down svg{width:clamp(28px,4svh,36px);height:auto;filter:drop-shadow(0 1px 2px rgba(40,28,10,.6)) drop-shadow(0 0 7px rgba(40,28,10,.45))}
-.down:focus-visible{opacity:1;outline-offset:-4px;border-radius:50%}@media (hover:hover){.down:hover{opacity:1}}
-html:not(.js) .down{display:none}
+/* the chevrons: still and faint; scroll or tap them for the next or the previous section */
+.step{position:absolute;z-index:20;left:50%;translate:-50% 0;width:56px;height:48px;display:grid;place-items:center;color:#fff;opacity:.62;touch-action:manipulation;transition:opacity .2s}
+.step svg{width:clamp(28px,4svh,36px);height:auto;filter:drop-shadow(0 1px 2px rgba(40,28,10,.6)) drop-shadow(0 0 7px rgba(40,28,10,.45))}
+.down{bottom:max(4px,1svh)}.up{top:0;height:36px;z-index:41}.up svg{width:clamp(24px,3.4svh,30px)}[data-part=home] .up{display:none}
+.step:focus-visible{opacity:1;outline-offset:-4px;border-radius:14px}@media (hover:hover){.step:hover{opacity:1}}
+html:not(.js) .step{display:none}
 
 /* phones: picture on top, card low */
 @media (max-aspect-ratio:1/1){
@@ -111,7 +112,7 @@ html:not(.js) .down{display:none}
 @media (max-aspect-ratio:1/1){.kit{--low:232px}}
 @media (max-aspect-ratio:1/1) and (max-height:700px){.kit{--low:220px}.card{bottom:40px;max-height:calc(100cqh - 112px)}.down{height:44px;bottom:0}.down svg{width:24px}}
 @media (min-aspect-ratio:1/1) and (max-aspect-ratio:3/2){:is([data-scene="5"],[data-scene="6"]) .down{left:calc(4.4vw + 24px)}}
-@media (min-aspect-ratio:1/1) and (max-height:480px){.down{height:44px;bottom:0}.down svg{width:24px}:is([data-scene="5"],[data-scene="6"],[data-part=kits]) .down{left:34px}#contact .reach{margin-top:9px}#contact .thanks{margin-top:6px}}
+@media (min-aspect-ratio:1/1) and (max-height:480px){.down{height:44px;bottom:0}.down svg{width:24px}:is([data-scene="5"],[data-scene="6"],[data-part=kits]) .down{left:34px}#contact .reach{margin-top:9px}#contact .thanks{margin-top:6px}#contact .hi:not(.thanks){display:inline-block}#contact .pap{margin-right:.7em}}
 /* round again: Home opens over Contact */
 .js .layer.over{z-index:10;visibility:visible;clip-path:polygon(0 0,0 0,-22% 100%,-22% 100%);transition:none}.js .layer.over.open{clip-path:polygon(0 0,122% 0,100% 100%,-22% 100%)}
 @media (prefers-reduced-motion:no-preference){.js .layer.over.open{transition:clip-path .75s cubic-bezier(.6,0,.3,1)}}

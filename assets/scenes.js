@@ -34,8 +34,8 @@ function round(){if(looping)return;looping=true;clearTimeout(timer);const h=L[0]
  setTimeout(()=>{root.classList.add('cut');show(0);lastY=0;scrollBy({top:-pos(),behavior:'instant'});h.classList.remove('over','open');void h.offsetWidth;looping=false;hold=performance.now()+260;setTimeout(()=>root.classList.remove('cut'),60)},calm?0:780)}
 // what is left of a hard flick does not run on into the next scene
 addEventListener('wheel',e=>{const t=performance.now();if(held()){if(e.cancelable)e.preventDefault();if(!looping&&t-lastWheel<220&&t<last+2600)hold=t+220}lastWheel=t},{passive:false});
-// the arrow: the same step as one touch of the scroll
-down_.addEventListener('click',()=>go(1));
+// the chevrons: the same step as one touch of the scroll, down or up
+down_.addEventListener('click',()=>go(1));$('.up')[0].addEventListener('click',()=>go(-1));
 function label(){const end=shown===N-1,es=root.lang==='es';down_.setAttribute('aria-label',end?(es?'Volver al inicio':'Back to Home'):(es?'Siguiente sección':'Next section'))}
 // chosen from the menu: the scene is simply there (the menu fades it in), without the wipe and the sliding box of the scroll
 function place(n){jump(n);L[n].classList.add('still')}

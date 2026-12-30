@@ -130,3 +130,17 @@ html:not(.js) .step{display:none}
 /* round again: Home opens over Contact */
 .js .layer.over{z-index:10;visibility:visible;clip-path:polygon(0 0,0 0,-22% 100%,-22% 100%);transition:none}.js .layer.over.open{clip-path:polygon(0 0,122% 0,100% 100%,-22% 100%)}
 @media (prefers-reduced-motion:no-preference){.js .layer.over.open{transition:clip-path .75s cubic-bezier(.6,0,.3,1)}}
+/* every phone fits. Short phones (an older iPhone with Safari's bars showing, or a page made larger): smaller box, words on one line where there is no room */
+@media (max-aspect-ratio:1/1) and (min-aspect-ratio:61/100) and (max-height:700px){#weather,#hygiene,#return,#pool{--w:38%}#return .kt p.d,#pool .kt p.d{max-width:23em}.kit .kt p.d{font-size:clamp(14px,min(4cqw,2.25cqh),26px)}}
+@media (max-aspect-ratio:1/1) and (max-height:520px){
+ .kit .kt{top:68px}.kit .kt,[lang=es] .kit .kt{--h:min(7.4cqw,26px)}.kit .kt :is(h1,h2) span{display:inline}
+ #weather,#hygiene,#return,#pool{--w:34%}.kit{--low:196px}
+ .card{padding:10px 12px;bottom:36px}.o{padding:7px 12px}.o strong{font-size:24px}.order{min-height:46px}.in summary{margin-top:0}
+ #contact .kt{top:58px;right:16px}#contact .kt p.d{font-size:13.5px;line-height:1.32}#contact .reach{flex-direction:row;flex-wrap:nowrap;gap:8px;margin-top:10px}#contact .reach .btn{font-size:14px;padding:.8em 1em;gap:6px}#contact .reach svg{width:18px;height:18px}#contact .direct{margin-top:2px;font-size:14px}#contact .thanks{margin-top:4px}}
+/* phones held sideways */
+@media (min-aspect-ratio:1/1) and (max-height:345px){#weather,#return,#pool,#hygiene{--w:14%}#return{--w:9.5%}.kit .kt p.d{font-size:13px;line-height:1.3}}
+@media (min-aspect-ratio:1/1) and (max-height:290px){.kt,.kit .kt{top:58px}.kit .kt p.d{display:none}#home .kt p.d{max-width:24em;font-size:13px;line-height:1.3}#home .go{left:auto;right:4.4cqw}
+ #contact .kt{top:42px;left:74px;--h:min(5.6cqw,10cqh)}#contact .hi{display:none}#contact .kt p.d{font-size:12.5px}#contact .reach .btn{font-size:14px;padding:.55em 1em}.direct{font-size:12.5px;gap:0 1.2em}#contact .thanks{display:none}
+ .card{padding:8px 12px;bottom:8px;max-height:calc(100cqh - 58px)}.o{padding:5px 12px}.o strong{font-size:22px;margin:0}.in summary{min-height:38px;margin-top:0}.order{min-height:42px}}
+@media (max-aspect-ratio:1/1) and (max-height:520px){#home .stage{bottom:max(-52px,100cqh - 177.78cqw)}}
+@media (max-aspect-ratio:1/1) and (max-width:295px){.o{padding:7px 9px}.o b{font-size:13px}.o i{width:16px;height:16px;right:7px;top:8px}.order{font-size:15px}}

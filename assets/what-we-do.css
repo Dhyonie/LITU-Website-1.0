@@ -244,3 +244,13 @@
  @media(max-height:700px){[lang=es] .s1 .wd{font-size:14px;line-height:1.34}}
  [lang=es] .s6 h2{--fs:min(14.4vw,8.2svh)}[lang=es] .s6 .wd{top:calc(14.5svh + min(14.4vw,8.2svh)*1.1)}
  .s4 .p{--w:calc(77.5svh*16/9);height:77.5svh}}
+/* every phone fits: very short and very narrow phones */
+@media(max-aspect-ratio:1/1) and (max-height:535px){
+ .wl :is(h2,.wd){margin-top:14px}.wl .whi.ok,.wl .whi{margin-top:calc(14px - .3em)}
+ .wl .wd{font-size:14.5px;line-height:1.34}.steps{top:70svh;gap:3px;right:14px}.steps li,[lang=es] .steps li{font-size:12.5px;line-height:1.2}
+}
+@media(max-aspect-ratio:1/1) and (max-width:345px){.pin-b{font-size:12.5px}.pin-b span,[lang=es] .pin-b.v2 span{padding-right:.8em;gap:.45em}.pin-b.v2 span{left:36px}}
+@media(max-height:480px) and (min-aspect-ratio:1/1) and (max-width:740px){.pin-b{font-size:12.5px}.pin-b span{padding-right:.9em;gap:.5em}}
+@media(max-aspect-ratio:1/1) and (max-width:295px){.pin-b em{display:none}.pin-b span,.pin-b.v2 span,[lang=es] .pin-b.v2 span{padding:.45em .7em;left:34px}.pin-b.v0 span,.pin-b.l span{left:auto}.pin-b.v0 span{left:50%}}
+@media(max-height:330px) and (min-aspect-ratio:1/1){.steps li,.s4 .steps li,[lang=es] .s4 .steps li{top:85%;line-height:1.1;gap:.15em}}
+@media(max-height:290px) and (min-aspect-ratio:1/1){.wl .wd{font-size:13px;line-height:1.3}.steps li,.s4 .steps li,[lang=es] .s4 .steps li{top:82.5%;font-size:10px}.steps b{font-size:1.3em}}

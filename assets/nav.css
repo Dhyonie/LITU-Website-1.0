@@ -10,7 +10,15 @@
 .nbar .nlogo{position:absolute;left:var(--edge);top:max(20px,3.4svh)}.nlogo img{display:block;width:clamp(48px,4.6vw,68px);height:auto}
 .nbar nav{position:absolute;right:calc(var(--edge) + 98px + clamp(30px,3.6vw,64px));top:var(--top);height:var(--row);display:flex;align-items:center;gap:clamp(28px,3.4vw,60px);white-space:nowrap}
 .haslang .nbar nav{right:calc(var(--edge) + 98px + clamp(30px,3.6vw,64px))}
-.nbar nav a{padding:12px 0}
+.nbar nav a{padding:12px 0;position:relative;z-index:1;transition:color .35s ease}
+/* the pill: where you are. Its colour is a LITU colour that stands out on the wall of each scene */
+:root{--pill:#0B6868;--ptext:#FFF9EE}
+:is([data-scene="2"],[data-scene="5"],[data-scene="9"],[data-scene="13"]){--pill:#FF9A8B;--ptext:#2A2118}
+:is([data-scene="4"],[data-scene="8"],[data-scene="10"]){--pill:#FFC62E;--ptext:#2A2118}
+:is([data-scene="7"],[data-scene="11"]){--pill:#FFF3DC;--ptext:#2A2118}
+.pill{position:absolute;top:50%;height:2.2em;margin:-1.1em -.95em 0;padding:0 .95em;box-sizing:content-box;border-radius:99px;opacity:0;background:var(--pill);background-blend-mode:multiply;box-shadow:0 2px 7px rgba(40,24,6,.32);transition:left .5s cubic-bezier(.3,.8,.3,1),width .5s cubic-bezier(.3,.8,.3,1),background-color .45s ease,opacity .3s}
+.pill.in{opacity:1}
+.nbar nav a[aria-current],.nmenu nav a[aria-current]{color:var(--ptext);text-shadow:none}
 .util{position:absolute;right:var(--edge);top:var(--top);height:var(--row);display:flex;align-items:center;gap:20px}
 .util .open{display:none;min-height:44px}
 .haslang .util{right:calc(var(--edge) + 112px)}
@@ -37,6 +45,8 @@ html:not(.haslang) .nbar.over .nav-lang button[aria-pressed=true]{background:#0B
 .haslang .nmenu .util{right:calc(18px + 112px)}
 .nmenu nav{position:absolute;z-index:1;left:24px;right:24px;top:max(92px,12svh);display:grid;justify-items:start;gap:clamp(2px,.9svh,12px);font-weight:900;font-stretch:80%;letter-spacing:-.02em;font-size:min(14.6vw,7.5svh);line-height:1.1}
 .nmenu nav a{padding:.06em 0}
+/* in the menu the wall is always gold, so the pill is always teal */
+.nmenu{--pill:#0B6868;--ptext:#FFF9EE}.nmenu nav a[aria-current]{padding:.1em .34em .14em;margin:.02em -.3em;border-radius:99px;background:var(--pill) url(leave-it-to-us/s2p_h.webp) 12% 0/auto 235dvh fixed;background-blend-mode:multiply;box-shadow:0 3px 10px rgba(40,24,6,.32)}
 @media (prefers-reduced-motion:no-preference){.nmenu[open]{animation:nin .3s ease-out}@keyframes nin{from{opacity:0}}}
 @media (prefers-reduced-motion:reduce){.nbar *{transition:none!important}}
 @media (max-aspect-ratio:1/1),(max-height:480px),(max-width:860px){

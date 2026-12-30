@@ -223,7 +223,8 @@
 /* the refrigerator is the same in both slides, so Stocked opens without the small zoom and it stays exactly in place */
 .js .s3 .wst,.js .s3.on .wst{transform:none;transition:none}
 /* Papiamento words above the headlines, in the greeting's handwriting */
-:is(.s2,.s3,.s4,.s5,.s6,.s7) .whi{font-size:clamp(24px,min(2.5vw,4.4svh),40px);position:absolute;z-index:2;left:4.6vw;top:calc(21.5svh - 1em)}
+.wl .whi{font-size:var(--hand)}
+:is(.s2,.s3,.s4,.s5,.s6,.s7) .whi{position:absolute;z-index:2;left:4.6vw;top:calc(21.5svh - 1em)}
 :is(.s3,.s4,.s7) .whi{--sh:3,46,48}:is(.s2,.s3,.s4,.s5,.s6,.s7) .whi.ok{padding:.3em .35em;margin:-.3em -.35em;text-shadow:none;filter:drop-shadow(0 .02em .04em rgba(var(--sh,74,38,0),.7)) drop-shadow(0 0 .16em rgba(var(--sh,74,38,0),.4))}
 .s4 h2,.s5 h2{--top:18.6svh}.s4 .wd{top:calc(18.6svh + min(10.32vw,20.64svh)*1.04)}.s5 .wd{top:calc(18.6svh + min(10.32vw,19.78svh)*1.02)}:is(.s4,.s5) .whi{top:calc(17.3svh - 1em)}
 .s5 .whi.ok{filter:drop-shadow(0 .02em .05em rgba(60,44,28,.95)) drop-shadow(0 0 .18em rgba(60,44,28,.7))}.s6 .whi{top:calc(18.6svh - 1em)}.s7 .whi{top:calc(53.6svh - 1em)}
@@ -231,14 +232,15 @@
 @media(min-aspect-ratio:19/10) and (min-height:481px){:is(.s4,.s5) h2{--fs:14svh}.s4 .wd{top:32svh}.s5 .wd{top:33svh;max-width:none}.s5 .wd br{display:none}}
 @media(min-aspect-ratio:1/1) and (max-aspect-ratio:3/2){.s7 .wd{max-width:38vw}}
 @media(max-height:380px) and (min-aspect-ratio:1/1){.s4 .steps li{font-size:10.5px;line-height:1.2}}
-@media(max-height:480px) and (min-aspect-ratio:1/1){.s4 h2{--top:11svh;--fs:min(9vw,16svh)}.s4 .wd{top:calc(11svh + min(9vw,16svh)*1.04)}:is(.s4,.s5) .whi{font-size:22px;top:calc(10.6svh - 1em)}.s5 h2{--top:11svh}.s5 .wd{top:28.5svh}}
+@media(max-height:480px) and (min-aspect-ratio:1/1){.s4 h2{--top:11svh;--fs:min(9vw,16svh)}.s4 .wd{top:calc(11svh + min(9vw,16svh)*1.04)}:is(.s4,.s5) .whi{top:calc(10.9svh - 1em)}.s5 h2{--top:11svh}.s5 .wd{top:28.5svh}}
 @media(max-aspect-ratio:1/1){
- :is(.s2,.s3,.s4,.s5,.s6,.s7) .whi{left:24px;top:calc(13.6svh - 1em);font-size:clamp(23px,3svh,38px)}
+ :is(.s2,.s3,.s4,.s5,.s6,.s7) .whi{left:24px;top:calc(13.6svh - 1em)}
  :is(.s2,.s3) h2{--top:14.5svh}.s2 .wd,.s3 .wd{top:calc(14.5svh + min(20.64vw,10.32svh)*1.06)}
  .s4 h2{--top:14svh;--fs:min(17vw,8.5svh)}.s4 .wd{top:calc(14svh + min(17vw,8.5svh)*1.05)}:is(.s4,.s5) .whi{top:calc(13.6svh - 1em)}
  .s5 h2{--top:14svh}.s5 .wd{top:calc(14svh + min(19.35vw,9.46svh)*1.06)}.s6 h2{--top:14.5svh}.s6 .wd{top:calc(14.5svh + min(17.2vw,9.46svh)*1.08)}
  .s7 .p,.pins{--lift:min(0px,calc(100svh - max(100svh,177.78vw)))}
  .s7 h2{--top:14svh}.s7 .wd{top:calc(14svh + min(17.2vw,8.26svh)*1.04)}.s7 .whi{top:calc(13.6svh - 1em)}
  @media(max-height:700px){.s7 h2{--fs:min(15vw,7.2svh)}.s7 .wd{top:calc(14svh + min(15vw,7.2svh)*1.04)}}
+ @media(max-height:700px){[lang=es] .s1 .wd{font-size:14px;line-height:1.34}}
  [lang=es] .s6 h2{--fs:min(14.4vw,8.2svh)}[lang=es] .s6 .wd{top:calc(14.5svh + min(14.4vw,8.2svh)*1.1)}
  .s4 .p{--w:calc(77.5svh*16/9);height:77.5svh}}

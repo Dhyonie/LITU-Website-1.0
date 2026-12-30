@@ -7,14 +7,14 @@
 .nbar.away .fade:not(:focus-within){opacity:0;transform:translateY(-14px);visibility:hidden;transition:opacity .35s ease,transform .35s ease,visibility 0s .35s}
 .nbar::before{content:"";position:fixed;inset:0 0 auto;height:calc(var(--top) + var(--row) + 70px);background:linear-gradient(rgba(48,28,6,.42),rgba(48,28,6,.2) 55%,transparent);opacity:0;transition:opacity .35s}
 .nbar.over:not(.away)::before{opacity:1}   /* over the page's own content the words need a little shade; at the top they don't */
-.nbar .nlogo{position:absolute;left:var(--edge);top:max(20px,3.4svh)}.nlogo img{display:block;width:clamp(48px,4.6vw,68px);height:auto}
+.nbar .nlogo{position:absolute;left:var(--edge);top:max(20px,3.4svh)}.nlogo{--lg:clamp(57px,5.45vw,81px)}.nlogo img{display:block;width:var(--lg);height:auto;margin:calc(var(--lg)*-.079) 0 0 calc(var(--lg)*-.026)}
 .nbar nav{position:absolute;right:calc(var(--edge) + 98px + clamp(30px,3.6vw,64px));top:var(--top);height:var(--row);display:flex;align-items:center;gap:clamp(28px,3.4vw,60px);white-space:nowrap}
 .haslang .nbar nav{right:calc(var(--edge) + 98px + clamp(30px,3.6vw,64px))}
 .nbar nav a{padding:12px 0;position:relative;z-index:1;transition:color .35s ease}
 /* the pill: where you are. Its colour is a LITU colour that stands out on the wall of each scene */
 :root{--pill:#0B6868;--ptext:#FFF9EE}
-:is([data-scene="2"],[data-scene="5"],[data-scene="9"],[data-scene="13"]){--pill:#FF9A8B;--ptext:#2A2118}
-:is([data-scene="4"],[data-scene="8"],[data-scene="10"]){--pill:#FFC62E;--ptext:#2A2118}
+:is([data-scene="2"],[data-scene="5"],[data-scene="13"]){--pill:#FF9A8B;--ptext:#2A2118}
+:is([data-scene="4"],[data-scene="8"],[data-scene="9"],[data-scene="10"]){--pill:#FFC62E;--ptext:#2A2118}
 :is([data-scene="7"],[data-scene="11"]){--pill:#FFF3DC;--ptext:#2A2118}
 .pill{position:absolute;top:50%;height:2.2em;margin:-1.1em -.95em 0;padding:0 .95em;box-sizing:content-box;border-radius:99px;opacity:0;background:var(--pill);background-blend-mode:multiply;box-shadow:0 2px 7px rgba(40,24,6,.32);transition:left .5s cubic-bezier(.3,.8,.3,1),width .5s cubic-bezier(.3,.8,.3,1),background-color .45s ease,opacity .3s}
 .pill.in{opacity:1}
@@ -53,4 +53,4 @@ html:not(.haslang) .nbar.over .nav-lang button[aria-pressed=true]{background:#0B
  .nbar{--edge:22px;--row:44px}.nbar nav{display:none}.util .open{display:block}.util{gap:14px}
  .haslang .nbar .util{right:calc(18px + 112px)}}
 @media (max-height:480px) and (min-aspect-ratio:1/1){.haslang :is(.nbar,.nmenu) .util{right:calc(4.4vw + 62px + 112px)}.nbar,.nmenu .util{--top:14px}.nmenu .util{top:14px}.nmenu nav{top:74px}
- .nbar .nlogo{transition:none}[data-part=do] .nbar .nlogo{left:auto;right:4.4vw}[data-part=do] .nbar .util{right:calc(4.4vw + 66px)}}
+ .nbar .nlogo{transition:none}[data-part=do] .nbar .nlogo{left:auto;right:4.4vw}[data-part=do] .nbar .util{right:calc(4.4vw + 74px)}}
